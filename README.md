@@ -64,7 +64,7 @@ flowchart LR
 
 ## How I built it with Claude Code
 
-I built this in about two days with Claude Code, in small, reviewed steps:
+I built this in a few hours with Claude Code, in small, reviewed steps:
 
 1. **Plan mode first** for every milestone: Claude proposes a plan, I review and adjust it, then
    it builds. `PLAN.md` is the overall plan.
