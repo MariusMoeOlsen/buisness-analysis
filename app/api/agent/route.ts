@@ -3,8 +3,9 @@
 // NDJSON: one JSON object per line. The browser reads the lines as they arrive.
 
 import { z } from "zod";
-import { runAgent } from "@/lib/agent/run-agent";
+import { runAgent, type AgentEvent } from "@/lib/agent/run-agent";
 import { checkRateLimit, visitorId } from "@/lib/rate-limit";
+import { createUnlockCookie, hasValidUnlock, isUnlockCode, osloTime } from "@/lib/unlock";
 
 export const maxDuration = 60;
 
@@ -16,14 +17,26 @@ const Body = z.object({
     .refine((m) => m.at(-1)?.role === "user", "The last message must be from the user"),
 });
 
+const NDJSON_HEADERS = { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store" };
+const toNdjson = (events: AgentEvent[]) => events.map((e) => JSON.stringify(e)).join("\n") + "\n";
+
 export async function POST(request: Request) {
   const body = Body.safeParse(await request.json().catch(() => null));
   if (!body.success) {
     return Response.json({ error: "Ugyldig forespørsel" }, { status: 400 });
   }
 
+  // Interview codeword: lift the per-visitor limit for an hour. Claude is not called.
+  if (isUnlockCode(body.data.messages.at(-1)!.content)) {
+    const { cookie, expiresAt } = createUnlockCookie();
+    const message = `Intervjumodus er på: ingen spørsmålsgrense den neste timen (til kl. ${osloTime(expiresAt)}).`;
+    return new Response(toNdjson([{ type: "notice", message }]), {
+      headers: { ...NDJSON_HEADERS, "Set-Cookie": cookie },
+    });
+  }
+
   // The demo is public and every question costs money: limit it per visitor and per day.
-  const limit = checkRateLimit(visitorId(request));
+  const limit = checkRateLimit(visitorId(request), Date.now(), { skipVisitorLimit: hasValidUnlock(request) });
   if (!limit.ok) {
     return Response.json(
       { error: limit.message },
@@ -47,7 +60,5 @@ export async function POST(request: Request) {
     },
   });
 
-  return new Response(stream, {
-    headers: { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store" },
-  });
+  return new Response(stream, { headers: NDJSON_HEADERS });
 }

@@ -39,7 +39,9 @@ export type AgentEvent =
     }
   | { type: "text"; delta: string }
   | { type: "done"; usage: { input_tokens: number; output_tokens: number; tool_rounds: number } }
-  | { type: "error"; message: string };
+  | { type: "error"; message: string }
+  // Sent by the API route, not by the loop (e.g. "interview mode is on").
+  | { type: "notice"; message: string };
 
 export async function* runAgent(
   history: ChatTurn[],

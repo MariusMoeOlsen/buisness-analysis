@@ -24,8 +24,15 @@ function nextUtcMidnight(now: number): number {
 
 export type RateLimitResult = { ok: true } | { ok: false; message: string; retryAfterSeconds: number };
 
-/** Counts one question for this visitor, or says why it isn't allowed. */
-export function checkRateLimit(visitor: string, now = Date.now()): RateLimitResult {
+/**
+ * Counts one question for this visitor, or says why it isn't allowed.
+ * With `skipVisitorLimit` (interview codeword) only the daily cap applies.
+ */
+export function checkRateLimit(
+  visitor: string,
+  now = Date.now(),
+  options: { skipVisitorLimit?: boolean } = {},
+): RateLimitResult {
   if (now >= daily.resetAt) daily = { count: 0, resetAt: nextUtcMidnight(now) };
   if (daily.count >= LIMITS.perDay) {
     return {
@@ -33,6 +40,11 @@ export function checkRateLimit(visitor: string, now = Date.now()): RateLimitResu
       message: "Demoen har nådd dagens grense for spørsmål. Prøv igjen i morgen.",
       retryAfterSeconds: Math.ceil((daily.resetAt - now) / 1000),
     };
+  }
+
+  if (options.skipVisitorLimit) {
+    daily.count += 1;
+    return { ok: true };
   }
 
   // Forget visitors whose hour is over, so the map doesn't grow forever.

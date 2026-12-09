@@ -21,8 +21,9 @@ type Turn =
       role: "assistant";
       text: string;
       tools: ToolCard[];
-      status: "streaming" | "done" | "error";
+      status: "streaming" | "done" | "error" | "notice";
       error?: string;
+      notice?: string;
       usage?: { input_tokens: number; output_tokens: number; tool_rounds: number };
     };
 
@@ -90,6 +91,10 @@ export function AgentChat() {
           turn.status = "error";
           turn.error = event.message;
           break;
+        case "notice":
+          turn.status = "notice";
+          turn.notice = event.message;
+          break;
       }
       return [...prev.slice(0, -1), turn];
     });
@@ -105,7 +110,7 @@ export function AgentChat() {
     for (const t of turns) {
       if (t.role === "user") history.push({ role: "user", content: t.text });
       else if (t.status === "done" && t.text.trim()) history.push({ role: "assistant", content: t.text });
-      else history.pop(); // drop a question whose answer failed
+      else history.pop(); // drop a question whose answer failed, and the codeword turn
     }
     history.push({ role: "user", content: text });
 
@@ -142,7 +147,7 @@ export function AgentChat() {
         for (const line of lines) {
           if (!line.trim()) continue;
           const event = JSON.parse(line) as AgentEvent;
-          if (event.type === "done" || event.type === "error") finished = true;
+          if (event.type === "done" || event.type === "error" || event.type === "notice") finished = true;
           apply(event);
         }
       }
@@ -196,6 +201,12 @@ export function AgentChat() {
               {turn.status === "streaming" && !turn.text && (
                 <p className="flex items-center gap-2 text-sm text-zinc-500">
                   <Spinner /> {turn.tools.length ? "Analyserer dataene…" : "Tenker…"}
+                </p>
+              )}
+
+              {turn.status === "notice" && (
+                <p className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
+                  🔓 {turn.notice}
                 </p>
               )}
 
