@@ -15,23 +15,30 @@ Next.js 16 (App Router, TypeScript, Tailwind 4) · `@anthropic-ai/sdk` with a pl
 
 | Path | What it is |
 |---|---|
-| `lib/agent/run-agent.ts` | The tool-use loop (async generator yielding events) |
-| `lib/agent/tools.ts` | Read-only tools: one zod schema each, used for the tool definition and for validation |
-| `lib/agent/system-prompt.ts` | The agent's instructions (Norwegian) |
-| `app/api/agent/route.ts` | POST route: validates, rate-limits, streams agent events as NDJSON |
+| `lib/agent/run-agent.ts` | The tool-use loop (async generator yielding events), shared by both agents via `AgentConfig` |
+| `lib/agent/toolkit.ts` | Turns tool specs (zod schema + function) into Claude tool definitions and a validating `executeTool` |
+| `lib/agent/tools.ts` | Analysis agent: read-only data tools, plus `analysisAgent` |
+| `lib/agent/inquiry-agent.ts` | Inquiry agent: prompt, `lookup_company_info` (read-only) and `draft_reply` (only queues a draft, never sends) |
+| `lib/company-info.ts` | Fictional company facts: the only things the inquiry agent may promise |
+| `lib/agent/system-prompt.ts` | The analysis agent's instructions (Norwegian) |
+| `lib/agent/ndjson.ts` | Shared by the API routes: rate limit response and NDJSON streaming |
+| `app/api/agent/route.ts` | POST route for the analysis chat: validates, codeword, rate limit, streams events |
+| `app/api/inquiry/route.ts` | POST route: runs the inquiry agent on one inquiry |
 | `lib/rate-limit.ts` | In-memory, best-effort rate limit for the public demo |
 | `lib/unlock.ts` | Interview codeword (`UNLOCK_CODE` env var) that lifts the per-visitor limit for 1 h via a signed HttpOnly cookie. Never hardcode the codeword |
 | `lib/data.ts` | The ONLY module that reads the CSV files (swap for a database here) |
 | `data/*.csv` | Generated demo data. Do not edit by hand |
 | `scripts/seed.ts`, `scripts/planted-facts.ts` | Generate the CSVs and check the planted facts |
 | `scripts/eval-agent.ts` | Test questions against the live agent |
-| `components/agent-chat.tsx` | Chat UI with live tool-call cards |
+| `components/agent-chat.tsx` | Analysis chat UI |
+| `components/inbox.tsx` | `/innboks`: inquiries + approval queue (state in localStorage) |
+| `components/agent-ui.tsx` | Shared: tool-call cards and the NDJSON stream reader |
 
 ## Commands
 
 - `npm run dev`: dev server on http://localhost:3000
 - `npm run seed`: regenerate `data/*.csv` and check the planted facts (must print "All planted facts hold")
-- `npm run eval`: run the test questions against the real API (costs about $0.25; needs `ANTHROPIC_API_KEY` in `.env.local`)
+- `npm run eval`: run the test cases for both agents against the real API (about $0.40; `-- analyse` or `-- innboks` for one; needs `ANTHROPIC_API_KEY` in `.env.local`)
 - `npx tsc --noEmit`, `npm run lint`, `npm run build`: must all pass before a PR
 
 ## Rules

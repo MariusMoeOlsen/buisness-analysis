@@ -8,13 +8,13 @@ before it answers, and shows every lookup it makes.
 
 **Live demo:** _link coming after the first deploy_
 
-**Status:** work in progress. The analysis agent is done. Still to come: an inquiry agent with a
-human approval queue, and a dashboard. See [PLAN.md](PLAN.md).
+**Status:** work in progress. Done: the analysis agent (`/analyse`) and the inquiry agent with a
+human approval queue (`/innboks`). Still to come: a dashboard. See [PLAN.md](PLAN.md).
 
 ## How it works (short version)
 
 - **A plain tool-use loop** on the Claude API (`lib/agent/run-agent.ts`), with no framework.
-- **Four read-only tools** (`lib/agent/tools.ts`). They return numbers that are already computed, so the model explains them but never calculates or invents them.
+- **Two agents on the same loop.** The analysis agent has four read-only data tools (`lib/agent/tools.ts`). They return numbers that are already computed, so the model explains them but never calculates or invents them. The inquiry agent (`lib/agent/inquiry-agent.ts`) looks up company facts and drafts replies, but **a person approves every draft** and nothing is ever sent.
 - **Every tool call is streamed to the browser** as it happens, and you can expand it to see the exact input and output.
 - **Known facts are planted in the generated data.** They're checked automatically (`npm run seed`), and the agent is tested against them (`npm run eval`).
 

@@ -16,14 +16,20 @@ import type {
   BetaToolResultBlockParam,
   BetaToolUseBlock,
 } from "@anthropic-ai/sdk/resources/beta/messages/messages";
-import { SYSTEM_PROMPT } from "./system-prompt";
-import { executeTool, toolDefinitions } from "./tools";
+import type { Toolkit } from "./toolkit";
 
 export const MODEL = "claude-opus-5-5";
 /** After this many rounds of tool calls, Claude must answer with what it has. */
 export const MAX_TOOL_ROUNDS = 8;
 
 export type ChatTurn = { role: "user" | "assistant"; content: string };
+
+/** What makes one agent different from another: its instructions and its tools. */
+export type AgentConfig = Toolkit & {
+  system: string;
+  /** Optional: stop as soon as this tool succeeds, because its result IS the answer. */
+  finishTool?: string;
+};
 
 export type AgentEvent =
   | { type: "tool_call"; id: string; name: string }
@@ -45,6 +51,7 @@ export type AgentEvent =
 
 export async function* runAgent(
   history: ChatTurn[],
+  agent: AgentConfig,
   options: { signal?: AbortSignal; client?: Anthropic } = {},
 ): AsyncGenerator<AgentEvent> {
   const usage = { input_tokens: 0, output_tokens: 0, tool_rounds: 0 };
@@ -62,8 +69,8 @@ export async function* runAgent(
         {
           model: MODEL,
           max_tokens: 16_000,
-          system: SYSTEM_PROMPT,
-          tools: toolDefinitions,
+          system: agent.system,
+          tools: agent.toolDefinitions,
           // On the final round the tools stay defined (the history refers to
           // them) but Claude is not allowed to call them any more.
           tool_choice: finalRound ? { type: "none" } : { type: "auto" },
@@ -128,8 +135,9 @@ export async function* runAgent(
 
       // Run every tool call from this turn, and send all results back in ONE message.
       const results: BetaContentBlockParam[] = [];
+      let finished = false;
       for (const call of toolCalls) {
-        const outcome = executeTool(call.name, call.input);
+        const outcome = agent.executeTool(call.name, call.input);
         yield {
           type: "tool_result",
           id: call.id,
@@ -147,8 +155,14 @@ export async function* runAgent(
           ...(outcome.ok ? {} : { is_error: true }),
         };
         results.push(result);
+        if (outcome.ok && call.name === agent.finishTool) finished = true;
       }
       usage.tool_rounds += 1;
+
+      if (finished) {
+        yield { type: "done", usage };
+        return;
+      }
 
       if (usage.tool_rounds >= MAX_TOOL_ROUNDS) {
         results.push({
