@@ -4,16 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { AgentEvent, ChatTurn } from "@/lib/agent/run-agent";
-
-type ToolCard = {
-  id: string;
-  name: string;
-  status: "running" | "ok" | "error";
-  label?: string;
-  summary?: string;
-  input?: unknown;
-  output?: unknown;
-};
+import { Spinner, ToolCallCard, streamAgent, updateToolCards, type ToolCard } from "./agent-ui";
 
 type Turn =
   | { role: "user"; text: string }
@@ -35,14 +26,6 @@ const SUGGESTIONS = [
   "Hva var fortjenesten vår i oktober?",
 ];
 
-// Shown while a tool call is still being prepared by Claude.
-const PENDING_LABELS: Record<string, string> = {
-  get_sales: "Henter salgstall",
-  get_campaigns: "Henter kampanjer",
-  get_leads: "Henter leads",
-  get_inquiries: "Henter kundehenvendelser",
-};
-
 const formatNumber = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 
 export function AgentChat() {
@@ -60,26 +43,8 @@ export function AgentChat() {
     setTurns((prev) => {
       const last = prev.at(-1);
       if (!last || last.role !== "assistant") return prev;
-      const turn = { ...last, tools: [...last.tools] };
+      const turn = { ...last, tools: updateToolCards(last.tools, event) };
       switch (event.type) {
-        case "tool_call":
-          turn.tools.push({ id: event.id, name: event.name, status: "running" });
-          break;
-        case "tool_result": {
-          const i = turn.tools.findIndex((t) => t.id === event.id);
-          const card: ToolCard = {
-            id: event.id,
-            name: event.name,
-            status: event.ok ? "ok" : "error",
-            label: event.label,
-            summary: event.summary,
-            input: event.input,
-            output: event.output,
-          };
-          if (i >= 0) turn.tools[i] = card;
-          else turn.tools.push(card);
-          break;
-        }
         case "text":
           turn.text += event.delta;
           break;
@@ -121,40 +86,7 @@ export function AgentChat() {
       { role: "assistant", text: "", tools: [], status: "streaming" },
     ]);
 
-    try {
-      const response = await fetch("/api/agent", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: history }),
-      });
-      if (!response.ok || !response.body) {
-        // The route explains refusals (e.g. the rate limit) in a JSON "error" field.
-        const body = (await response.json().catch(() => null)) as { error?: string } | null;
-        apply({ type: "error", message: body?.error ?? "Kunne ikke nå agenten. Prøv igjen." });
-        return;
-      }
-
-      // Read the NDJSON stream: one JSON event per line.
-      const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
-      let buffer = "";
-      let finished = false;
-      while (true) {
-        const { value, done } = await reader.read();
-        if (done) break;
-        buffer += value;
-        const lines = buffer.split("\n");
-        buffer = lines.pop() ?? "";
-        for (const line of lines) {
-          if (!line.trim()) continue;
-          const event = JSON.parse(line) as AgentEvent;
-          if (event.type === "done" || event.type === "error" || event.type === "notice") finished = true;
-          apply(event);
-        }
-      }
-      if (!finished) apply({ type: "error", message: "Forbindelsen ble brutt før svaret var ferdig." });
-    } catch {
-      apply({ type: "error", message: "Kunne ikke nå agenten. Prøv igjen." });
-    }
+    await streamAgent("/api/agent", { messages: history }, apply);
   }
 
   return (
@@ -256,45 +188,4 @@ export function AgentChat() {
       </form>
     </div>
   );
-}
-
-/** One tool call. Click to see exactly what was sent to the tool and what came back. */
-function ToolCallCard({ tool }: { tool: ToolCard }) {
-  return (
-    <details className="group rounded-lg border border-zinc-200 bg-zinc-50 text-sm">
-      <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-2 text-zinc-700">
-        {tool.status === "running" ? (
-          <Spinner />
-        ) : tool.status === "ok" ? (
-          <span className="text-emerald-600">✓</span>
-        ) : (
-          <span className="text-amber-600">⚠</span>
-        )}
-        <span className="font-medium">{tool.label ?? PENDING_LABELS[tool.name] ?? tool.name}</span>
-        {tool.summary && <span className="truncate text-zinc-500">· {tool.summary}</span>}
-        <span className="ml-auto font-mono text-xs text-zinc-400 group-open:hidden">{tool.name}</span>
-      </summary>
-      {tool.status !== "running" && (
-        <div className="space-y-2 border-t border-zinc-200 px-3 py-2">
-          <JsonBlock title="Input fra Claude" value={tool.input} />
-          <JsonBlock title="Resultat sendt tilbake" value={tool.output} />
-        </div>
-      )}
-    </details>
-  );
-}
-
-function JsonBlock({ title, value }: { title: string; value: unknown }) {
-  return (
-    <div>
-      <p className="text-xs font-medium uppercase tracking-wide text-zinc-500">{title}</p>
-      <pre className="mt-1 max-h-64 overflow-auto rounded-md bg-zinc-900 p-2 font-mono text-xs text-zinc-100">
-        {JSON.stringify(value, null, 2)}
-      </pre>
-    </div>
-  );
-}
-
-function Spinner() {
-  return <span className="inline-block size-3.5 animate-spin rounded-full border-2 border-zinc-300 border-t-emerald-600" />;
 }

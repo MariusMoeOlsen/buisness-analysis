@@ -8,7 +8,9 @@
 // tool to Claude, and the same schema validates whatever Claude sends back.
 
 import { z } from "zod";
-import type { BetaTool } from "@anthropic-ai/sdk/resources/beta/messages/messages";
+import type { AgentConfig } from "./run-agent";
+import { SYSTEM_PROMPT } from "./system-prompt";
+import { createToolkit, type ToolSpec } from "./toolkit";
 import { DATA_COVERAGE, NOW, OPEN_STATUSES, TODAY, loadData, getCustomerName, type Lead, type LeadStatus } from "../data";
 import { addDays, daysInclusive, hoursBetween, inRange, isoWeekKey, lastDayOfMonth, monthKey } from "../dates";
 
@@ -398,13 +400,6 @@ function getInquiries(input: z.infer<typeof GetInquiriesInput>) {
 // ---------------------------------------------------------------------------
 // Registry: definitions sent to Claude + the code that runs each tool
 // ---------------------------------------------------------------------------
-type ToolSpec = {
-  description: string;
-  schema: z.ZodType;
-  run: (input: never) => { result: object; summary: string };
-  label: (input: never) => string;
-};
-
 const TOOLS: Record<string, ToolSpec> = {
   get_sales: {
     description:
@@ -439,48 +434,8 @@ const TOOLS: Record<string, ToolSpec> = {
   },
 };
 
-function toInputSchema(schema: z.ZodType): BetaTool["input_schema"] {
-  const { $schema, ...jsonSchema } = z.toJSONSchema(schema) as Record<string, unknown>;
-  void $schema;
-  return jsonSchema as BetaTool["input_schema"];
-}
 
-/** Tool definitions in the format the Claude API expects. */
-export const toolDefinitions: BetaTool[] = Object.entries(TOOLS).map(([name, spec]) => ({
-  name,
-  description: spec.description,
-  input_schema: toInputSchema(spec.schema),
-  // Stream tool inputs as they are generated. The API then doesn't validate
-  // them, which is fine: executeTool() validates every input with zod.
-  eager_input_streaming: true,
-}));
+export const { toolDefinitions, executeTool } = createToolkit(TOOLS);
 
-export type ToolOutcome =
-  | { ok: true; label: string; summary: string; result: object }
-  | { ok: false; label: string; summary: string; error: string };
-
-/** Validates the input Claude sent and runs the tool. Never throws. */
-export function executeTool(name: string, input: unknown): ToolOutcome {
-  const spec = TOOLS[name];
-  if (!spec) return { ok: false, label: name, summary: "Ukjent verktøy", error: `Unknown tool: ${name}` };
-
-  const parsed = spec.schema.safeParse(input);
-  if (!parsed.success) {
-    const error = `Invalid input: ${parsed.error.issues.map((i) => `${i.path.join(".") || "input"}: ${i.message}`).join("; ")}`;
-    return { ok: false, label: name, summary: "Ugyldig input, prøver igjen", error };
-  }
-  const label = spec.label(parsed.data as never);
-  try {
-    const { result, summary } = spec.run(parsed.data as never);
-    return { ok: true, label, summary, result };
-  } catch (err) {
-    return { ok: false, label, summary: "Feil ved henting av data", error: err instanceof Error ? err.message : String(err) };
-  }
-}
-
-/** A readable label for a tool call before its input is validated (for the UI). */
-export function toolLabel(name: string, input: unknown): string {
-  const spec = TOOLS[name];
-  const parsed = spec?.schema.safeParse(input);
-  return spec && parsed?.success ? spec.label(parsed.data as never) : name;
-}
+/** The analysis agent: its instructions and its read-only tools. */
+export const analysisAgent: AgentConfig = { system: SYSTEM_PROMPT, toolDefinitions, executeTool };
