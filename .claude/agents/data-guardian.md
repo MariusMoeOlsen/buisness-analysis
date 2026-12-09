@@ -26,7 +26,7 @@ company info contradicts the sales data.
 | `STALE_OPEN_LEADS` | `planted-facts.ts` (count 7) and `eval-agent.ts` (case 3 reads the names from the tool, so only the count matters) |
 | `INQUIRIES`, `topicCounts()` for November | `planted-facts.ts` (50 inquiries, top topic "pris og finansiering" 16 = 32 %) and `eval-agent.ts` (case 4) |
 | Heat pump prices (`int(36, 52) * 500` → 18 000–26 000 kr) and service price (`2_500`) | `lib/company-info.ts` ("priser" and "service og serviceavtale") |
-| Unhandled November inquiries, including H0215 (Enova) | `eval-agent.ts` inquiry case 1 uses H0215 and expects an Enova question |
+| Unhandled November inquiries (6, drawn with `rand()`), including H0215 (Enova) | `planted-facts.ts` (unhandled = 6), `eval-agent.ts` inquiry case 1 (H0215 is an Enova question) and the brief case (expects 6) |
 
 Docs (`README.md`, `PLAN.md`, `CLAUDE.md`) may quote numbers too: report a mismatch there as a
 warning, not a failure.

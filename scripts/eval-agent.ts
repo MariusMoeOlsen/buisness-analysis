@@ -2,11 +2,13 @@
 // each result: the analysis agent's answers must contain the planted facts, and
 // the inquiry agent's drafts must be categorised and escalated correctly.
 //
-// Run: npm run eval                 (both agents, about $0.40)
+// Run: npm run eval                 (everything, about $0.50)
 //      npm run eval -- analyse      (only the analysis agent)
 //      npm run eval -- innboks      (only the inquiry agent)
+//      npm run eval -- brief        (only the weekly growth brief)
 // Uses ANTHROPIC_API_KEY from .env.local.
 
+import { BRIEF_REQUEST, briefAgent } from "../lib/agent/brief-agent";
 import { inquiryAgent, type Draft } from "../lib/agent/inquiry-agent";
 import { runAgent } from "../lib/agent/run-agent";
 import { analysisAgent, executeTool } from "../lib/agent/tools";
@@ -178,11 +180,47 @@ async function runInquiryCases() {
   return { passed, total: INQUIRY_CASES.length };
 }
 
+// ---------------------------------------------------------------------------
+// Weekly growth brief: three ranked priorities, grounded in the planted facts
+// ---------------------------------------------------------------------------
+const BRIEF_CHECKS: Check[] = [
+  { label: "exactly 3 numbered priorities", test: (a) => (a.match(/^\s*[1-9]\.\s/gm) ?? []).length === 3 },
+  matches("mentions the 7 leads without follow-up", /\b7\b[^.\n]{0,60}lead|lead[^.\n]{0,60}\b7\b/i),
+  matches("mentions the 6 unanswered inquiries", /\b6\b[^.\n]{0,60}henvendelse|henvendelse[^.\n]{0,60}\b6\b/i),
+  matches("mentions November revenue (482 500)", /482 500/),
+  matches("says what the data can't show", /Dette ser jeg ikke/i),
+  matches("does not state a profit figure", /^(?![\s\S]*fortjeneste(n)?\s+(var|på|er|ble)\s+\d)[\s\S]*$/i),
+];
+
+async function runBriefCase() {
+  console.log(`\nWeekly growth brief`);
+  let answer = "";
+  const tools: string[] = [];
+  let error: string | null = null;
+  let tokens = "";
+  for await (const event of runAgent([{ role: "user", content: BRIEF_REQUEST }], briefAgent)) {
+    if (event.type === "text") answer += event.delta;
+    if (event.type === "tool_result") tools.push(event.name);
+    if (event.type === "error") error = event.message;
+    if (event.type === "done") tokens = `${event.usage.input_tokens} in, ${event.usage.output_tokens} out`;
+  }
+  answer = normalise(answer);
+  console.log(`   tools: ${tools.join(", ") || "none"}`);
+  if (error) console.log(`   ERROR: ${error}`);
+  const results = BRIEF_CHECKS.map((check) => ({ check, ok: !error && check.test(answer) }));
+  for (const { check, ok } of results) console.log(`   ${ok ? "✓" : "✗"} ${check.label}`);
+  console.log(answer.replace(/^/gm, "   | "));
+  const passed = results.every((r) => r.ok) ? 1 : 0;
+  console.log(`\nBrief: ${passed}/1 passed. Tokens: ${tokens}.`);
+  return { passed, total: 1 };
+}
+
 async function main() {
   const only = process.argv[2];
   const results = [];
-  if (only !== "innboks") results.push(await runAnalysisCases());
-  if (only !== "analyse") results.push(await runInquiryCases());
+  if (!only || only === "analyse") results.push(await runAnalysisCases());
+  if (!only || only === "innboks") results.push(await runInquiryCases());
+  if (!only || only === "brief") results.push(await runBriefCase());
   process.exit(results.every((r) => r.passed === r.total) ? 0 : 1);
 }
 

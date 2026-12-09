@@ -69,6 +69,8 @@ export function checkPlantedFacts(): string[] {
   // Customer inquiries in November
   const inquiries = run("get_inquiries", { from: "2026-11-01", to: "2026-11-30" });
   expect("November inquiries", inquiries.count, 50);
+  // Shown on the dashboard, in the inbox and checked by the weekly brief eval.
+  expect("Unhandled inquiries in November", inquiries.unhandled, 6);
   expect("Top topic in November", inquiries.by_topic[0], { topic: "pris og finansiering", count: 16, pct: 32 });
 
   // Outside the data

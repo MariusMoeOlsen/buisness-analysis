@@ -20,7 +20,8 @@ Next.js 16 (App Router, TypeScript, Tailwind 4) · `@anthropic-ai/sdk` with a pl
 | `lib/agent/tools.ts` | Analysis agent: read-only data tools, plus `analysisAgent` |
 | `lib/agent/inquiry-agent.ts` | Inquiry agent: prompt, `lookup_company_info` (read-only) and `draft_reply` (only queues a draft, never sends) |
 | `lib/company-info.ts` | Fictional company facts: the only things the inquiry agent may promise |
-| `lib/agent/system-prompt.ts` | The analysis agent's instructions (Norwegian) |
+| `lib/agent/system-prompt.ts` | Shared data rules + the analysis agent's and the weekly brief's instructions (Norwegian) |
+| `lib/agent/brief-agent.ts`, `app/api/brief/route.ts`, `components/growth-brief.tsx` | Weekly growth brief on the dashboard: analysis tools, brief prompt, saved in localStorage |
 | `lib/agent/ndjson.ts` | Shared by the API routes: rate limit response and NDJSON streaming |
 | `app/api/agent/route.ts` | POST route for the analysis chat: validates, codeword, rate limit, streams events |
 | `app/api/inquiry/route.ts` | POST route: runs the inquiry agent on one inquiry |
