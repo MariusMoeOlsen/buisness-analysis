@@ -8,8 +8,9 @@ before it answers, and shows every lookup it makes.
 
 **Live demo:** _link coming after the first deploy_
 
-**Status:** work in progress. Done: the analysis agent (`/analyse`) and the inquiry agent with a
-human approval queue (`/innboks`). Still to come: a dashboard. See [PLAN.md](PLAN.md).
+**Status:** work in progress. Done: a dashboard (`/`), the analysis agent (`/analyse`) and the
+inquiry agent with a human approval queue (`/innboks`). Still to come: a write-up of how it was
+built. See [PLAN.md](PLAN.md).
 
 ## How it works (short version)
 

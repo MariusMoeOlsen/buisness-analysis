@@ -38,6 +38,20 @@ export function AgentChat() {
     bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [turns]);
 
+  // A question from a dashboard link (/analyse?q=...) is asked once, right away.
+  // The ref stops React's development double-run from asking it twice, and the
+  // URL is cleaned so a reload doesn't ask (and pay for) the question again.
+  const askedFromLink = useRef(false);
+  useEffect(() => {
+    if (askedFromLink.current) return;
+    askedFromLink.current = true;
+    const question = new URLSearchParams(window.location.search).get("q");
+    if (!question) return;
+    window.history.replaceState(null, "", window.location.pathname);
+    void ask(question);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- run once on mount
+  }, []);
+
   /** Applies one streamed event to the assistant turn that is being written. */
   function apply(event: AgentEvent) {
     setTurns((prev) => {
