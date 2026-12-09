@@ -43,6 +43,11 @@ Next.js 16 (App Router, TypeScript, Tailwind 4) · `@anthropic-ai/sdk` with a pl
 - `npm run eval`: run the test cases for both agents against the real API (about $0.40; `-- analyse` or `-- innboks` for one; needs `ANTHROPIC_API_KEY` in `.env.local`)
 - `npx tsc --noEmit`, `npm run lint`, `npm run build`: must all pass before a PR
 
+## Claude Code helpers (in `.claude/`)
+
+- **`/eval-check`** (`.claude/skills/eval-check/SKILL.md`): runs the checks above, asks before the paid eval, and reports what passed or failed. Run it before every PR.
+- **`data-guardian`** subagent (`.claude/agents/data-guardian.md`): read-only check that the planted numbers agree across `seed.ts`, `planted-facts.ts`, `eval-agent.ts` and `company-info.ts`. Use it after any data change.
+
 ## Rules
 
 - **Never put API keys in code, logs or commits.** Keys live only in `.env.local` (gitignored) and in Vercel's environment variables.
