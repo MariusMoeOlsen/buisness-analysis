@@ -1,0 +1,43 @@
+// POST /api/agent
+// Receives the conversation, runs the agent, and streams its events back as
+// NDJSON: one JSON object per line. The browser reads the lines as they arrive.
+
+import { z } from "zod";
+import { runAgent } from "@/lib/agent/run-agent";
+
+export const maxDuration = 60;
+
+const Body = z.object({
+  messages: z
+    .array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().trim().min(1).max(4_000) }))
+    .min(1)
+    .max(30)
+    .refine((m) => m.at(-1)?.role === "user", "The last message must be from the user"),
+});
+
+export async function POST(request: Request) {
+  const body = Body.safeParse(await request.json().catch(() => null));
+  if (!body.success) {
+    return Response.json({ error: "Ugyldig forespørsel" }, { status: 400 });
+  }
+
+  // Stop the agent if the browser disconnects or it runs for too long.
+  const signal = AbortSignal.any([request.signal, AbortSignal.timeout(55_000)]);
+  const events = runAgent(body.data.messages, { signal });
+  const encoder = new TextEncoder();
+
+  const stream = new ReadableStream<Uint8Array>({
+    async pull(controller) {
+      const { value, done } = await events.next();
+      if (done) controller.close();
+      else controller.enqueue(encoder.encode(JSON.stringify(value) + "\n"));
+    },
+    async cancel() {
+      await events.return(undefined);
+    },
+  });
+
+  return new Response(stream, {
+    headers: { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store" },
+  });
+}

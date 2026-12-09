@@ -1,0 +1,220 @@
+id,customer_name,channel,topic,message,received_at,handled
+H0001,Per Karlsen,chat,pris og finansiering,Kan jeg få Enova-støtte hvis jeg kjøper luft-vann hos dere?,2026-06-06T07:30,true
+H0002,Tone Ulvestad,skjema,pris og finansiering,Hva er prisforskjellen på bergvarme og luft-vann?,2026-06-06T14:00,true
+H0003,Even Pedersen,skjema,pris og finansiering,Hva er prisforskjellen på bergvarme og luft-vann?,2026-06-07T08:40,true
+H0004,Geir Pedersen,chat,service og vedlikehold,"Varmepumpen trenger service, når har dere ledig tid?",2026-06-07T15:05,true
+H0005,Siri Røsberg,skjema,installasjon,Kan dere montere utedelen på baksiden av huset?,2026-06-07T16:50,true
+H0006,Nora Sandvik,skjema,pris og finansiering,Tilbyr dere delbetaling eller finansiering?,2026-06-07T19:50,true
+H0007,Maren Kristiansen,skjema,pris og finansiering,Har dere noe tilbud på varmepumper nå før vinteren?,2026-06-07T20:35,true
+H0008,Lars Johansen,skjema,installasjon,Kan dere montere utedelen på baksiden av huset?,2026-06-08T07:50,true
+H0009,Liv Hansen,skjema,service og vedlikehold,"Varmepumpen trenger service, når har dere ledig tid?",2026-06-10T14:20,true
+H0010,Geir Røsberg,chat,annet,Kan dere sende faktura på e-post i stedet?,2026-06-11T18:40,true
+H0011,Stian Eide,skjema,feil og reparasjon,Utedelen lager mye støy etter siste kuldeperiode.,2026-06-12T07:10,true
+H0012,Kari Aas,skjema,pris og finansiering,Hva koster en luft-luft varmepumpe ferdig montert?,2026-06-14T08:05,true
+H0013,Siri Moen,epost,pris og finansiering,Tilbyr dere delbetaling eller finansiering?,2026-06-14T17:10,true
+H0014,Magnus Hoem,epost,installasjon,Kan dere montere utedelen på baksiden av huset?,2026-06-14T20:00,true
+H0015,Tor Sæter,skjema,service og vedlikehold,Hvor ofte bør filteret byttes?,2026-06-15T14:20,true
+H0016,Siri Sæter,epost,pris og finansiering,Hva er prisforskjellen på bergvarme og luft-vann?,2026-06-16T12:50,true
+H0017,Arne Gjendem,skjema,annet,Kan dere sende faktura på e-post i stedet?,2026-06-17T21:45,true
+H0018,Ingrid Hoem,epost,strømsparing,Hvor mye kan jeg spare på strømmen med en varmepumpe?,2026-06-19T17:45,true
+H0019,Kari Olsen,skjema,feil og reparasjon,Utedelen lager mye støy etter siste kuldeperiode.,2026-06-20T08:40,true
+H0020,Hilde Aas,epost,annet,Har dere ledige stillinger som montør?,2026-06-20T15:25,true
+H0021,Arne Rindal,epost,feil og reparasjon,Varmepumpen viser feilkode E5 og blåser kald luft.,2026-06-22T09:55,true
+H0022,Ida Nilsen,skjema,pris og finansiering,Hva er prisforskjellen på bergvarme og luft-vann?,2026-06-22T14:00,true
+H0023,Ola Moen,skjema,installasjon,Hvor lang ventetid er det på montering i Molde?,2026-06-22T20:50,true
+H0024,Jon Hansen,chat,feil og reparasjon,Utedelen lager mye støy etter siste kuldeperiode.,2026-06-23T22:25,true
+H0025,Silje Hoem,epost,feil og reparasjon,Utedelen lager mye støy etter siste kuldeperiode.,2026-06-24T10:00,true
+H0026,Ida Pedersen,skjema,pris og finansiering,Hva koster en luft-luft varmepumpe ferdig montert?,2026-06-24T10:10,true
+H0027,Bjørn Hansen,chat,strømsparing,Hvor mye kan jeg spare på strømmen med en varmepumpe?,2026-06-26T21:20,true
+H0028,Randi Bjerke,epost,installasjon,Må jeg være hjemme når dere installerer?,2026-06-27T12:55,true
+H0029,Hilde Nilsen,epost,annet,Kan dere sende faktura på e-post i stedet?,2026-06-28T12:35,true
+H0030,Kari Andersen,chat,annet,Har dere ledige stillinger som montør?,2026-06-28T14:10,true
+H0031,Stian Ulvestad,chat,feil og reparasjon,Utedelen lager mye støy etter siste kuldeperiode.,2026-06-30T09:15,true
+H0032,Stian Jensen,chat,installasjon,Hvor lang ventetid er det på montering i Molde?,2026-07-02T10:45,true
+H0033,Randi Sæter,skjema,pris og finansiering,Hva er prisforskjellen på bergvarme og luft-vann?,2026-07-02T19:30,true
+H0034,Silje Stavik,skjema,installasjon,Må jeg være hjemme når dere installerer?,2026-07-03T07:35,true
+H0035,Maren Moen,chat,installasjon,Må jeg være hjemme når dere installerer?,2026-07-03T16:10,true
+H0036,Tor Ulvestad,chat,pris og finansiering,Kan jeg få Enova-støtte hvis jeg kjøper luft-vann hos dere?,2026-07-03T16:30,true
+H0037,Hilde Eide,skjema,service og vedlikehold,Hva er inkludert i en serviceavtale?,2026-07-04T09:30,true
+H0038,Stian Bolli,epost,feil og reparasjon,Utedelen lager mye støy etter siste kuldeperiode.,2026-07-06T11:20,true
+H0039,Maren Hansen,chat,pris og finansiering,Hva er prisforskjellen på bergvarme og luft-vann?,2026-07-06T22:20,true
+H0040,Siri Nilsen,epost,strømsparing,Hvilken temperatur bør jeg ha for å spare mest strøm?,2026-07-08T20:05,true
+H0041,Stian Gjendem,skjema,annet,Kan dere sende faktura på e-post i stedet?,2026-07-09T09:40,true
+H0042,Eirik Hansen,epost,strømsparing,Hvor mye kan jeg spare på strømmen med en varmepumpe?,2026-07-09T22:20,true
+H0043,Liv Bakke,skjema,pris og finansiering,Kan jeg få Enova-støtte hvis jeg kjøper luft-vann hos dere?,2026-07-10T10:10,true
+H0044,Siri Sandvik,epost,annet,Har dere ledige stillinger som montør?,2026-07-12T10:25,true
+H0045,Knut Røsberg,skjema,annet,Har dere ledige stillinger som montør?,2026-07-12T15:30,true
+H0046,Odd Røsberg,chat,annet,Har dere ledige stillinger som montør?,2026-07-14T18:05,true
+H0047,Ola Røsberg,skjema,installasjon,Kan dere montere utedelen på baksiden av huset?,2026-07-14T19:20,true
+H0048,Elin Bjerke,skjema,pris og finansiering,Kan jeg få Enova-støtte hvis jeg kjøper luft-vann hos dere?,2026-07-14T19:45,true
+H0049,Arne Jensen,skjema,installasjon,Hvor lang ventetid er det på montering i Molde?,2026-07-17T20:00,true
+H0050,Odd Eide,epost,annet,Kan dere sende faktura på e-post i stedet?,2026-07-18T22:35,true
+H0051,Silje Røsberg,epost,annet,Kan dere sende faktura på e-post i stedet?,2026-07-19T12:20,true
+H0052,Lars Jensen,chat,pris og finansiering,Hva er prisforskjellen på bergvarme og luft-vann?,2026-07-22T12:55,true
+H0053,Eirik Karlsen,skjema,pris og finansiering,Hva koster en luft-luft varmepumpe ferdig montert?,2026-07-23T08:35,true
+H0054,Lars Bakke,chat,pris og finansiering,Har dere noe tilbud på varmepumper nå før vinteren?,2026-07-24T18:15,true
+H0055,Eirik Røsberg,chat,strømsparing,Hvilken temperatur bør jeg ha for å spare mest strøm?,2026-07-25T13:15,true
+H0056,Magnus Moen,skjema,pris og finansiering,Hva er prisforskjellen på bergvarme og luft-vann?,2026-07-28T20:50,true
+H0057,Nora Johansen,chat,annet,Kan dere sende faktura på e-post i stedet?,2026-07-30T16:45,true
+H0058,Kari Bjerke,chat,annet,Har dere ledige stillinger som montør?,2026-07-31T10:25,true
+H0059,Lars Aas,skjema,installasjon,Hvor lang ventetid er det på montering i Molde?,2026-08-01T07:15,true
+H0060,Even Jensen,skjema,pris og finansiering,Hva er prisforskjellen på bergvarme og luft-vann?,2026-08-01T18:30,true
+H0061,Siri Lervik,skjema,pris og finansiering,Har dere noe tilbud på varmepumper nå før vinteren?,2026-08-02T19:45,true
+H0062,Per Bolli,chat,installasjon,Må jeg være hjemme når dere installerer?,2026-08-03T12:40,true
+H0063,Magnus Ulvestad,epost,pris og finansiering,Kan jeg få Enova-støtte hvis jeg kjøper luft-vann hos dere?,2026-08-03T18:20,true
+H0064,Liv Lervik,skjema,installasjon,Må jeg være hjemme når dere installerer?,2026-08-03T21:50,true
+H0065,Hanne Stavik,skjema,pris og finansiering,Kan jeg få Enova-støtte hvis jeg kjøper luft-vann hos dere?,2026-08-06T09:05,true
+H0066,Maren Gjendem,skjema,feil og reparasjon,Varmepumpen viser feilkode E5 og blåser kald luft.,2026-08-07T15:30,true
+H0067,Silje Jensen,chat,strømsparing,Hvor mye kan jeg spare på strømmen med en varmepumpe?,2026-08-10T10:15,true
+H0068,Randi Lervik,skjema,feil og reparasjon,Varmepumpen viser feilkode E5 og blåser kald luft.,2026-08-10T12:00,true
+H0069,Lars Rindal,epost,service og vedlikehold,"Varmepumpen trenger service, når har dere ledig tid?",2026-08-12T19:15,true
+H0070,Bjørn Gjendem,skjema,installasjon,Hvor lang ventetid er det på montering i Molde?,2026-08-12T20:25,true
+H0071,Jon Lervik,skjema,feil og reparasjon,Varmepumpen viser feilkode E5 og blåser kald luft.,2026-08-12T22:05,true
+H0072,Tone Hansen,epost,pris og finansiering,Har dere noe tilbud på varmepumper nå før vinteren?,2026-08-13T07:40,true
+H0073,Magnus Andersen,skjema,feil og reparasjon,"Det drypper vann fra innedelen, hva gjør jeg?",2026-08-14T13:20,true
+H0074,Siri Karlsen,skjema,installasjon,Må jeg være hjemme når dere installerer?,2026-08-14T13:40,true
+H0075,Geir Bjerke,chat,installasjon,Hvor lang ventetid er det på montering i Molde?,2026-08-16T13:35,true
+H0076,Bjørn Moen,skjema,pris og finansiering,Hva koster en luft-luft varmepumpe ferdig montert?,2026-08-16T20:10,true
+H0077,Ola Lervik,skjema,pris og finansiering,Har dere noe tilbud på varmepumper nå før vinteren?,2026-08-17T20:45,true
+H0078,Sindre Larsen,chat,pris og finansiering,Tilbyr dere delbetaling eller finansiering?,2026-08-17T22:20,true
+H0079,Bjørn Pedersen,epost,annet,Har dere ledige stillinger som montør?,2026-08-19T17:15,true
+H0080,Maren Kristiansen,skjema,annet,Har dere ledige stillinger som montør?,2026-08-21T17:55,true
+H0081,Nora Aas,epost,annet,Kan dere sende faktura på e-post i stedet?,2026-08-22T13:00,true
+H0082,Odd Bakke,epost,annet,Kan dere sende faktura på e-post i stedet?,2026-08-22T17:05,true
+H0083,Geir Bjerke,skjema,strømsparing,Hvor mye kan jeg spare på strømmen med en varmepumpe?,2026-08-22T21:50,true
+H0084,Tor Aas,chat,feil og reparasjon,Utedelen lager mye støy etter siste kuldeperiode.,2026-08-24T16:20,true
+H0085,Ingrid Johansen,epost,strømsparing,Hvilken temperatur bør jeg ha for å spare mest strøm?,2026-08-24T17:15,true
+H0086,Even Olsen,skjema,installasjon,Hvor lang ventetid er det på montering i Molde?,2026-08-24T21:45,true
+H0087,Even Gjendem,skjema,strømsparing,Hvilken temperatur bør jeg ha for å spare mest strøm?,2026-08-25T16:05,true
+H0088,Stian Nilsen,chat,pris og finansiering,Tilbyr dere delbetaling eller finansiering?,2026-08-26T21:10,true
+H0089,Hilde Eide,skjema,annet,Kan dere sende faktura på e-post i stedet?,2026-08-26T21:55,true
+H0090,Randi Aas,chat,service og vedlikehold,Hvor ofte bør filteret byttes?,2026-08-27T13:35,true
+H0091,Ida Andersen,skjema,pris og finansiering,Kan jeg få Enova-støtte hvis jeg kjøper luft-vann hos dere?,2026-08-28T07:55,true
+H0092,Bjørn Kristiansen,skjema,feil og reparasjon,Varmepumpen viser feilkode E5 og blåser kald luft.,2026-08-29T14:55,true
+H0093,Maren Aas,epost,pris og finansiering,Kan jeg få Enova-støtte hvis jeg kjøper luft-vann hos dere?,2026-08-30T12:50,true
+H0094,Maren Moen,epost,annet,Kan dere sende faktura på e-post i stedet?,2026-08-30T19:30,true
+H0095,Magnus Moen,epost,feil og reparasjon,"Det drypper vann fra innedelen, hva gjør jeg?",2026-09-01T10:05,true
+H0096,Even Røsberg,chat,annet,Har dere ledige stillinger som montør?,2026-09-02T10:30,true
+H0097,Geir Hansen,chat,annet,Kan dere sende faktura på e-post i stedet?,2026-09-04T08:55,true
+H0098,Tone Nilsen,skjema,pris og finansiering,Hva koster en luft-luft varmepumpe ferdig montert?,2026-09-04T12:15,true
+H0099,Ingrid Larsen,skjema,feil og reparasjon,Utedelen lager mye støy etter siste kuldeperiode.,2026-09-05T18:50,true
+H0100,Anne Eide,epost,strømsparing,Hvilken temperatur bør jeg ha for å spare mest strøm?,2026-09-06T09:30,true
+H0101,Maren Eide,skjema,pris og finansiering,Tilbyr dere delbetaling eller finansiering?,2026-09-06T19:50,true
+H0102,Ingrid Røsberg,skjema,service og vedlikehold,"Varmepumpen trenger service, når har dere ledig tid?",2026-09-07T18:50,true
+H0103,Magnus Rindal,epost,service og vedlikehold,Hvor ofte bør filteret byttes?,2026-09-08T09:20,true
+H0104,Kari Aas,chat,strømsparing,Hvor mye kan jeg spare på strømmen med en varmepumpe?,2026-09-08T14:25,true
+H0105,Siri Rindal,epost,feil og reparasjon,Utedelen lager mye støy etter siste kuldeperiode.,2026-09-09T09:20,true
+H0106,Knut Rindal,epost,installasjon,Hvor lang ventetid er det på montering i Molde?,2026-09-10T19:30,true
+H0107,Ola Larsen,epost,strømsparing,Hvilken temperatur bør jeg ha for å spare mest strøm?,2026-09-11T13:50,true
+H0108,Even Stavik,skjema,installasjon,Må jeg være hjemme når dere installerer?,2026-09-11T15:25,true
+H0109,Knut Pedersen,skjema,pris og finansiering,Hva er prisforskjellen på bergvarme og luft-vann?,2026-09-12T12:05,true
+H0110,Stian Eide,chat,pris og finansiering,Hva koster en luft-luft varmepumpe ferdig montert?,2026-09-12T14:20,true
+H0111,Hilde Aas,epost,service og vedlikehold,Hvor ofte bør filteret byttes?,2026-09-12T21:55,true
+H0112,Elin Gjendem,skjema,installasjon,Må jeg være hjemme når dere installerer?,2026-09-13T07:25,true
+H0113,Stian Johansen,epost,feil og reparasjon,"Det drypper vann fra innedelen, hva gjør jeg?",2026-09-13T12:00,true
+H0114,Stian Røsberg,skjema,pris og finansiering,Kan jeg få Enova-støtte hvis jeg kjøper luft-vann hos dere?,2026-09-13T17:15,true
+H0115,Ida Olsen,skjema,service og vedlikehold,Hva er inkludert i en serviceavtale?,2026-09-16T15:55,true
+H0116,Even Aas,skjema,pris og finansiering,Kan jeg få Enova-støtte hvis jeg kjøper luft-vann hos dere?,2026-09-16T20:00,true
+H0117,Ola Andersen,skjema,strømsparing,Hvor mye kan jeg spare på strømmen med en varmepumpe?,2026-09-17T14:55,true
+H0118,Ingrid Bolli,chat,pris og finansiering,Kan jeg få Enova-støtte hvis jeg kjøper luft-vann hos dere?,2026-09-17T22:05,true
+H0119,Kari Nilsen,chat,pris og finansiering,Har dere noe tilbud på varmepumper nå før vinteren?,2026-09-18T12:00,true
+H0120,Anne Rindal,skjema,pris og finansiering,Har dere noe tilbud på varmepumper nå før vinteren?,2026-09-19T13:05,true
+H0121,Ingrid Sandvik,skjema,strømsparing,Hvor mye kan jeg spare på strømmen med en varmepumpe?,2026-09-19T20:25,true
+H0122,Silje Gjendem,chat,feil og reparasjon,Varmepumpen viser feilkode E5 og blåser kald luft.,2026-09-20T08:55,true
+H0123,Hanne Sandvik,skjema,service og vedlikehold,Hva er inkludert i en serviceavtale?,2026-09-20T09:00,true
+H0124,Ola Bakke,skjema,pris og finansiering,Hva er prisforskjellen på bergvarme og luft-vann?,2026-09-21T14:05,true
+H0125,Hanne Bolli,chat,installasjon,Kan dere montere utedelen på baksiden av huset?,2026-09-21T17:35,true
+H0126,Knut Karlsen,chat,service og vedlikehold,Hva er inkludert i en serviceavtale?,2026-09-22T10:00,true
+H0127,Kari Hoem,skjema,installasjon,Må jeg være hjemme når dere installerer?,2026-09-22T21:45,true
+H0128,Tor Andersen,chat,strømsparing,Hvor mye kan jeg spare på strømmen med en varmepumpe?,2026-09-23T11:35,true
+H0129,Ida Larsen,chat,pris og finansiering,Har dere noe tilbud på varmepumper nå før vinteren?,2026-09-23T12:50,true
+H0130,Bjørn Hansen,skjema,strømsparing,Hvilken temperatur bør jeg ha for å spare mest strøm?,2026-09-25T22:25,true
+H0131,Tor Olsen,epost,service og vedlikehold,"Varmepumpen trenger service, når har dere ledig tid?",2026-09-26T08:15,true
+H0132,Hanne Larsen,skjema,service og vedlikehold,"Varmepumpen trenger service, når har dere ledig tid?",2026-09-26T15:25,true
+H0133,Elin Lervik,epost,pris og finansiering,Hva er prisforskjellen på bergvarme og luft-vann?,2026-09-27T09:15,true
+H0134,Geir Hoem,epost,feil og reparasjon,"Det drypper vann fra innedelen, hva gjør jeg?",2026-09-28T10:30,true
+H0135,Liv Karlsen,skjema,service og vedlikehold,"Varmepumpen trenger service, når har dere ledig tid?",2026-09-30T17:50,true
+H0136,Bjørn Jensen,skjema,pris og finansiering,Kan jeg få Enova-støtte hvis jeg kjøper luft-vann hos dere?,2026-09-30T22:00,true
+H0137,Knut Ulvestad,chat,service og vedlikehold,Hvor ofte bør filteret byttes?,2026-10-01T22:20,true
+H0138,Per Hoem,skjema,pris og finansiering,Hva er prisforskjellen på bergvarme og luft-vann?,2026-10-01T22:45,true
+H0139,Anne Pedersen,skjema,installasjon,Kan dere montere utedelen på baksiden av huset?,2026-10-02T11:20,true
+H0140,Ida Aas,skjema,feil og reparasjon,Varmepumpen viser feilkode E5 og blåser kald luft.,2026-10-02T12:45,true
+H0141,Per Rindal,skjema,service og vedlikehold,Hvor ofte bør filteret byttes?,2026-10-02T14:35,true
+H0142,Anne Moen,epost,strømsparing,Hvilken temperatur bør jeg ha for å spare mest strøm?,2026-10-03T18:05,true
+H0143,Maren Kristiansen,skjema,pris og finansiering,Tilbyr dere delbetaling eller finansiering?,2026-10-04T13:05,true
+H0144,Even Sæter,chat,installasjon,Hvor lang ventetid er det på montering i Molde?,2026-10-04T16:45,true
+H0145,Ingrid Sæter,skjema,pris og finansiering,Kan jeg få Enova-støtte hvis jeg kjøper luft-vann hos dere?,2026-10-05T08:40,true
+H0146,Tor Bjerke,chat,installasjon,Kan dere montere utedelen på baksiden av huset?,2026-10-05T13:45,true
+H0147,Maren Bolli,skjema,pris og finansiering,Tilbyr dere delbetaling eller finansiering?,2026-10-06T10:30,true
+H0148,Elin Jensen,epost,installasjon,Kan dere montere utedelen på baksiden av huset?,2026-10-08T13:50,true
+H0149,Hilde Aas,epost,pris og finansiering,Kan jeg få Enova-støtte hvis jeg kjøper luft-vann hos dere?,2026-10-08T15:50,true
+H0150,Lars Pedersen,epost,feil og reparasjon,Varmepumpen viser feilkode E5 og blåser kald luft.,2026-10-09T15:25,true
+H0151,Ingrid Bjerke,chat,feil og reparasjon,Varmepumpen viser feilkode E5 og blåser kald luft.,2026-10-09T22:25,true
+H0152,Arne Sæter,skjema,pris og finansiering,Kan jeg få Enova-støtte hvis jeg kjøper luft-vann hos dere?,2026-10-10T20:05,true
+H0153,Silje Pedersen,epost,strømsparing,Hvilken temperatur bør jeg ha for å spare mest strøm?,2026-10-11T07:40,true
+H0154,Ola Rindal,chat,pris og finansiering,Tilbyr dere delbetaling eller finansiering?,2026-10-11T09:30,true
+H0155,Geir Bolli,chat,pris og finansiering,Hva er prisforskjellen på bergvarme og luft-vann?,2026-10-11T21:15,true
+H0156,Anne Andersen,chat,feil og reparasjon,Varmepumpen viser feilkode E5 og blåser kald luft.,2026-10-14T14:50,true
+H0157,Jon Andersen,epost,annet,Kan dere sende faktura på e-post i stedet?,2026-10-14T17:45,true
+H0158,Bjørn Jensen,chat,pris og finansiering,Tilbyr dere delbetaling eller finansiering?,2026-10-14T19:15,true
+H0159,Knut Larsen,epost,annet,Kan dere sende faktura på e-post i stedet?,2026-10-15T17:25,true
+H0160,Even Nilsen,skjema,service og vedlikehold,"Varmepumpen trenger service, når har dere ledig tid?",2026-10-15T22:00,true
+H0161,Siri Bakke,epost,annet,Har dere ledige stillinger som montør?,2026-10-18T10:50,true
+H0162,Stian Bjerke,skjema,pris og finansiering,Har dere noe tilbud på varmepumper nå før vinteren?,2026-10-18T11:25,true
+H0163,Tone Olsen,skjema,feil og reparasjon,Varmepumpen viser feilkode E5 og blåser kald luft.,2026-10-25T10:15,true
+H0164,Elin Olsen,skjema,installasjon,Må jeg være hjemme når dere installerer?,2026-10-25T12:20,true
+H0165,Tor Ulvestad,epost,annet,Har dere ledige stillinger som montør?,2026-10-27T12:35,true
+H0166,Ola Moen,chat,feil og reparasjon,Utedelen lager mye støy etter siste kuldeperiode.,2026-10-29T15:00,true
+H0167,Bjørn Bakke,chat,installasjon,Hvor lang ventetid er det på montering i Molde?,2026-10-30T10:05,true
+H0168,Silje Aas,epost,feil og reparasjon,"Det drypper vann fra innedelen, hva gjør jeg?",2026-10-30T10:20,true
+H0169,Ingrid Stavik,skjema,installasjon,Kan dere montere utedelen på baksiden av huset?,2026-10-30T13:50,true
+H0170,Ola Aas,skjema,pris og finansiering,Hva er prisforskjellen på bergvarme og luft-vann?,2026-11-01T09:25,true
+H0171,Arne Jensen,chat,service og vedlikehold,Hva er inkludert i en serviceavtale?,2026-11-01T11:45,true
+H0172,Ola Pedersen,skjema,installasjon,Må jeg være hjemme når dere installerer?,2026-11-01T17:05,true
+H0173,Siri Jensen,skjema,installasjon,Hvor lang ventetid er det på montering i Molde?,2026-11-02T22:20,true
+H0174,Nora Bjerke,epost,pris og finansiering,Hva koster en luft-luft varmepumpe ferdig montert?,2026-11-03T07:50,true
+H0175,Hilde Sæter,skjema,strømsparing,Hvilken temperatur bør jeg ha for å spare mest strøm?,2026-11-03T10:20,true
+H0176,Sindre Stavik,skjema,strømsparing,Hvor mye kan jeg spare på strømmen med en varmepumpe?,2026-11-03T15:15,true
+H0177,Arne Pedersen,epost,pris og finansiering,Har dere noe tilbud på varmepumper nå før vinteren?,2026-11-04T22:25,true
+H0178,Lars Nilsen,skjema,strømsparing,Hvilken temperatur bør jeg ha for å spare mest strøm?,2026-11-05T07:10,true
+H0179,Siri Andersen,skjema,installasjon,Hvor lang ventetid er det på montering i Molde?,2026-11-05T14:05,true
+H0180,Hilde Bakke,skjema,pris og finansiering,Hva koster en luft-luft varmepumpe ferdig montert?,2026-11-06T14:10,true
+H0181,Tone Rindal,skjema,feil og reparasjon,Varmepumpen viser feilkode E5 og blåser kald luft.,2026-11-07T09:05,true
+H0182,Bjørn Ulvestad,chat,strømsparing,Hvor mye kan jeg spare på strømmen med en varmepumpe?,2026-11-08T12:40,true
+H0183,Per Stavik,chat,pris og finansiering,Har dere noe tilbud på varmepumper nå før vinteren?,2026-11-09T11:55,true
+H0184,Sindre Olsen,epost,service og vedlikehold,Hvor ofte bør filteret byttes?,2026-11-10T09:05,true
+H0185,Geir Moen,epost,service og vedlikehold,Hvor ofte bør filteret byttes?,2026-11-10T10:20,true
+H0186,Bjørn Sæter,epost,annet,Har dere ledige stillinger som montør?,2026-11-10T12:30,true
+H0187,Randi Pedersen,chat,pris og finansiering,Hva er prisforskjellen på bergvarme og luft-vann?,2026-11-11T07:30,true
+H0188,Knut Jensen,skjema,feil og reparasjon,"Det drypper vann fra innedelen, hva gjør jeg?",2026-11-11T11:55,true
+H0189,Ola Moen,chat,installasjon,Kan dere montere utedelen på baksiden av huset?,2026-11-11T12:35,true
+H0190,Liv Hoem,epost,pris og finansiering,Hva er prisforskjellen på bergvarme og luft-vann?,2026-11-11T22:30,true
+H0191,Odd Hoem,epost,installasjon,Kan dere montere utedelen på baksiden av huset?,2026-11-13T12:00,true
+H0192,Ingrid Sandvik,skjema,feil og reparasjon,Varmepumpen viser feilkode E5 og blåser kald luft.,2026-11-13T13:35,true
+H0193,Odd Sandvik,epost,feil og reparasjon,Utedelen lager mye støy etter siste kuldeperiode.,2026-11-14T12:50,true
+H0194,Nora Jensen,epost,feil og reparasjon,"Det drypper vann fra innedelen, hva gjør jeg?",2026-11-14T14:35,true
+H0195,Ingrid Nilsen,skjema,service og vedlikehold,Hva er inkludert i en serviceavtale?,2026-11-14T15:10,true
+H0196,Siri Gjendem,chat,installasjon,Må jeg være hjemme når dere installerer?,2026-11-14T22:35,true
+H0197,Stian Rindal,skjema,service og vedlikehold,Hva er inkludert i en serviceavtale?,2026-11-16T08:45,true
+H0198,Stian Aas,epost,feil og reparasjon,Utedelen lager mye støy etter siste kuldeperiode.,2026-11-17T13:00,true
+H0199,Hanne Bolli,epost,installasjon,Kan dere montere utedelen på baksiden av huset?,2026-11-17T19:05,true
+H0200,Arne Olsen,chat,pris og finansiering,Hva er prisforskjellen på bergvarme og luft-vann?,2026-11-20T16:30,true
+H0201,Silje Hansen,skjema,pris og finansiering,Hva er prisforskjellen på bergvarme og luft-vann?,2026-11-20T17:35,true
+H0202,Even Gjendem,skjema,pris og finansiering,Hva er prisforskjellen på bergvarme og luft-vann?,2026-11-20T17:35,true
+H0203,Arne Moen,chat,installasjon,Kan dere montere utedelen på baksiden av huset?,2026-11-20T22:35,true
+H0204,Kari Nilsen,skjema,pris og finansiering,Tilbyr dere delbetaling eller finansiering?,2026-11-21T12:40,true
+H0205,Anne Olsen,epost,pris og finansiering,Har dere noe tilbud på varmepumper nå før vinteren?,2026-11-21T14:55,true
+H0206,Maren Andersen,skjema,annet,Kan dere sende faktura på e-post i stedet?,2026-11-21T20:55,true
+H0207,Marit Bakke,chat,pris og finansiering,Kan jeg få Enova-støtte hvis jeg kjøper luft-vann hos dere?,2026-11-22T17:15,true
+H0208,Hilde Pedersen,chat,service og vedlikehold,Hvor ofte bør filteret byttes?,2026-11-23T15:50,true
+H0209,Hanne Larsen,skjema,pris og finansiering,Kan jeg få Enova-støtte hvis jeg kjøper luft-vann hos dere?,2026-11-24T08:35,true
+H0210,Marit Sandvik,skjema,installasjon,Hvor lang ventetid er det på montering i Molde?,2026-11-26T09:00,true
+H0211,Geir Sæter,skjema,service og vedlikehold,"Varmepumpen trenger service, når har dere ledig tid?",2026-11-26T15:10,true
+H0212,Magnus Ulvestad,chat,service og vedlikehold,"Varmepumpen trenger service, når har dere ledig tid?",2026-11-26T18:30,false
+H0213,Randi Aas,skjema,annet,Kan dere sende faktura på e-post i stedet?,2026-11-29T08:40,true
+H0214,Hanne Jensen,skjema,service og vedlikehold,Hva er inkludert i en serviceavtale?,2026-11-29T12:50,false
+H0215,Ingrid Nilsen,skjema,pris og finansiering,Kan jeg få Enova-støtte hvis jeg kjøper luft-vann hos dere?,2026-11-29T14:40,false
+H0216,Nora Larsen,skjema,installasjon,Hvor lang ventetid er det på montering i Molde?,2026-11-29T14:50,false
+H0217,Eirik Olsen,epost,pris og finansiering,Har dere noe tilbud på varmepumper nå før vinteren?,2026-11-29T17:15,false
+H0218,Hilde Eide,epost,strømsparing,Hvor mye kan jeg spare på strømmen med en varmepumpe?,2026-11-29T21:15,false
+H0219,Marit Gjendem,skjema,feil og reparasjon,Utedelen lager mye støy etter siste kuldeperiode.,2026-11-30T14:00,true

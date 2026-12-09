@@ -1,0 +1,41 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Geist, Geist_Mono } from "next/font/google";
+import "./globals.css";
+
+const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+
+export const metadata: Metadata = {
+  title: "VekstPilot AI",
+  description: "AI-assistent for vekst i små og mellomstore bedrifter. Demo med fiktive data.",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="nb" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col font-sans">
+        <header className="border-b border-zinc-200 bg-white">
+          <div className="mx-auto flex h-14 w-full max-w-5xl items-center gap-6 px-4">
+            <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight">
+              <span className="grid size-7 place-items-center rounded-md bg-emerald-600 text-sm text-white">V</span>
+              VekstPilot AI
+            </Link>
+            <nav className="flex gap-4 text-sm text-zinc-600">
+              <Link href="/" className="hover:text-zinc-900">
+                Oversikt
+              </Link>
+              <Link href="/analyse" className="hover:text-zinc-900">
+                Analyse
+              </Link>
+            </nav>
+            <span className="ml-auto rounded-full bg-amber-100 px-2.5 py-1 text-xs font-medium text-amber-800">
+              Fiktive demodata · Romsdal Varme AS
+            </span>
+          </div>
+        </header>
+        <main className="flex flex-1 flex-col">{children}</main>
+      </body>
+    </html>
+  );
+}

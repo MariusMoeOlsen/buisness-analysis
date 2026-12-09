@@ -1,0 +1,226 @@
+id,customer_id,source,campaign_id,product,status,created_at,first_contact_at,last_contact_at
+L0001,C0005,anbefaling,,varmepumpe luft-vann,vunnet,2026-06-01T18:30,2026-06-02T14:30,2026-06-14T12:00
+L0002,C0001,anbefaling,,varmepumpe bergvarme,vunnet,2026-06-02T16:00,2026-06-02T22:00,2026-06-16T12:00
+L0003,C0003,nettside,,varmepumpe luft-vann,vunnet,2026-06-03T10:05,2026-06-03T13:05,2026-06-12T12:00
+L0004,C0008,facebook,K1,serviceavtale,vunnet,2026-06-04T10:10,2026-06-05T00:10,2026-06-10T12:00
+L0005,C0067,facebook,K1,serviceavtale,tapt,2026-06-04T17:10,2026-06-04T20:10,2026-06-11T20:10
+L0006,C0138,anbefaling,,service,tapt,2026-06-05T10:05,2026-06-07T22:05,2026-06-07T22:05
+L0007,C0135,facebook,,varmepumpe luft-luft,tapt,2026-06-05T17:05,2026-06-06T01:05,2026-06-12T01:05
+L0008,C0139,nettside,,reparasjon,tapt,2026-06-06T11:40,2026-06-06T22:40,2026-06-15T22:40
+L0009,C0066,facebook,K1,serviceavtale,tapt,2026-06-07T10:50,2026-06-07T23:50,2026-06-12T23:50
+L0010,C0068,facebook,K1,serviceavtale,tapt,2026-06-07T21:05,2026-06-08T23:05,2026-06-18T23:05
+L0011,C0069,facebook,K1,serviceavtale,tapt,2026-06-08T13:25,2026-06-08T17:25,2026-06-10T17:25
+L0012,C0002,nettside,,varmepumpe luft-vann,vunnet,2026-06-09T10:45,2026-06-10T00:45,2026-06-15T12:00
+L0013,C0137,nettside,,varmepumpe luft-luft,tapt,2026-06-10T09:35,2026-06-10T10:35,2026-06-13T10:35
+L0014,C0064,facebook,K1,serviceavtale,tapt,2026-06-12T18:10,2026-06-13T11:10,2026-06-21T11:10
+L0015,C0133,nettside,,reparasjon,tapt,2026-06-13T08:50,2026-06-13T12:50,2026-06-21T12:50
+L0016,C0006,anbefaling,,varmepumpe bergvarme,vunnet,2026-06-15T17:35,2026-06-16T11:35,2026-06-23T12:00
+L0017,C0128,nettside,,varmepumpe bergvarme,tapt,2026-06-16T17:35,2026-06-17T16:35,2026-06-17T16:35
+L0018,C0071,facebook,K1,serviceavtale,tapt,2026-06-16T19:25,2026-06-17T06:25,2026-06-25T06:25
+L0019,C0130,nettside,,service,tapt,2026-06-16T19:40,2026-06-17T23:40,2026-06-24T23:40
+L0020,C0004,anbefaling,,varmepumpe bergvarme,vunnet,2026-06-17T14:25,2026-06-17T17:25,2026-06-22T12:00
+L0021,C0007,facebook,K1,serviceavtale,vunnet,2026-06-17T17:25,2026-06-18T11:25,2026-06-29T12:00
+L0022,C0134,nettside,,reparasjon,tapt,2026-06-22T20:05,2026-06-23T08:05,2026-07-02T08:05
+L0023,C0140,anbefaling,,varmepumpe luft-luft,tapt,2026-06-23T13:20,2026-06-24T08:20,2026-06-27T08:20
+L0024,C0010,nettside,,varmepumpe bergvarme,vunnet,2026-06-24T19:55,2026-06-25T13:55,2026-07-05T12:00
+L0025,C0065,facebook,K1,serviceavtale,tapt,2026-06-25T12:45,2026-06-25T18:45,2026-07-02T18:45
+L0026,C0132,anbefaling,,varmepumpe luft-vann,tapt,2026-06-26T07:25,2026-06-26T12:25,2026-06-27T12:25
+L0027,C0011,nettside,,varmepumpe luft-vann,vunnet,2026-06-26T18:30,2026-06-27T07:30,2026-07-01T12:00
+L0028,C0131,nettside,,varmepumpe bergvarme,tapt,2026-06-27T11:35,2026-06-28T10:35,2026-07-06T10:35
+L0029,C0129,anbefaling,,varmepumpe luft-vann,tapt,2026-06-28T07:35,2026-06-29T10:35,2026-07-05T10:35
+L0030,C0013,anbefaling,,varmepumpe luft-luft,vunnet,2026-06-28T13:50,2026-06-28T19:50,2026-07-10T12:00
+L0031,C0127,nettside,,varmepumpe luft-luft,tapt,2026-06-28T15:20,2026-07-03T01:20,2026-07-03T01:20
+L0032,C0012,nettside,,varmepumpe luft-luft,vunnet,2026-06-29T12:35,2026-06-30T08:35,2026-07-05T12:00
+L0033,C0136,nettside,,varmepumpe luft-vann,tapt,2026-06-29T16:35,2026-06-30T11:35,2026-06-30T11:35
+L0034,C0070,facebook,K1,serviceavtale,tapt,2026-06-29T17:05,2026-06-30T09:05,2026-07-10T09:05
+L0035,C0154,nettside,,varmepumpe luft-luft,tapt,2026-07-01T07:20,2026-07-02T05:20,2026-07-04T05:20
+L0036,C0146,nettside,,varmepumpe luft-luft,tapt,2026-07-01T10:25,2026-07-02T13:25,2026-07-09T13:25
+L0037,C0075,facebook,K1,serviceavtale,tapt,2026-07-01T13:50,2026-07-02T18:50,2026-07-03T18:50
+L0038,C0015,facebook,K1,serviceavtale,vunnet,2026-07-02T08:50,2026-07-02T13:50,2026-07-13T12:00
+L0039,C0150,nettside,,varmepumpe bergvarme,tapt,2026-07-02T20:10,2026-07-03T13:10,2026-07-13T13:10
+L0040,C0014,anbefaling,,varmepumpe luft-luft,vunnet,2026-07-03T09:55,2026-07-03T23:55,2026-07-07T12:00
+L0041,C0153,nettside,,reparasjon,tapt,2026-07-03T19:10,2026-07-04T23:10,2026-07-07T23:10
+L0042,C0009,nettside,,varmepumpe luft-luft,vunnet,2026-07-04T16:15,2026-07-04T20:15,2026-07-13T12:00
+L0043,C0078,facebook,K1,serviceavtale,tapt,2026-07-05T16:25,2026-07-06T02:25,2026-07-07T02:25
+L0044,C0149,nettside,,varmepumpe luft-luft,tapt,2026-07-06T19:00,2026-07-07T18:00,2026-07-17T18:00
+L0045,C0077,facebook,K1,serviceavtale,tapt,2026-07-07T20:40,2026-07-08T11:40,2026-07-16T11:40
+L0046,C0072,facebook,K1,serviceavtale,tapt,2026-07-08T13:35,,
+L0047,C0147,nettside,,service,tapt,2026-07-09T18:05,2026-07-10T08:05,2026-07-12T08:05
+L0048,C0148,nettside,,varmepumpe luft-luft,tapt,2026-07-19T15:50,2026-07-19T19:50,2026-07-25T19:50
+L0049,C0076,facebook,K1,serviceavtale,tapt,2026-07-25T10:55,2026-07-26T05:55,2026-07-27T05:55
+L0050,C0143,facebook,,varmepumpe luft-luft,tapt,2026-07-25T11:40,2026-07-29T10:40,2026-07-29T10:40
+L0051,C0141,nettside,,service,tapt,2026-07-25T16:10,2026-07-26T21:10,2026-07-30T21:10
+L0052,C0074,facebook,K1,serviceavtale,tapt,2026-07-25T17:35,,
+L0053,C0144,nettside,,reparasjon,tapt,2026-07-26T08:20,2026-07-26T22:20,2026-07-27T22:20
+L0054,C0073,facebook,K1,serviceavtale,tapt,2026-07-27T08:20,2026-07-27T22:20,2026-08-05T22:20
+L0055,C0026,anbefaling,,varmepumpe bergvarme,vunnet,2026-07-27T20:15,2026-07-28T04:15,2026-08-01T12:00
+L0056,C0025,nettside,,varmepumpe bergvarme,vunnet,2026-07-28T13:40,2026-07-28T21:40,2026-08-09T12:00
+L0057,C0145,facebook,,varmepumpe luft-luft,tapt,2026-07-29T21:05,2026-07-30T13:05,2026-07-31T13:05
+L0058,C0151,facebook,,varmepumpe luft-vann,tapt,2026-07-30T13:40,2026-07-30T23:40,2026-08-02T23:40
+L0059,C0152,nettside,,varmepumpe luft-luft,tapt,2026-07-30T16:35,2026-07-31T08:35,2026-08-01T08:35
+L0060,C0022,nettside,,varmepumpe luft-luft,vunnet,2026-07-30T16:50,2026-07-31T01:50,2026-08-12T12:00
+L0061,C0023,anbefaling,,varmepumpe bergvarme,vunnet,2026-07-30T18:40,2026-07-31T08:40,2026-08-12T12:00
+L0062,C0142,nettside,,service,tapt,2026-07-31T13:10,2026-08-01T02:10,2026-08-03T02:10
+L0063,C0166,nettside,,varmepumpe luft-luft,tapt,2026-08-02T07:55,2026-08-03T08:55,2026-08-09T08:55
+L0064,C0163,nettside,,varmepumpe luft-vann,tapt,2026-08-02T18:50,2026-08-03T09:50,2026-08-13T09:50
+L0065,C0168,nettside,,varmepumpe bergvarme,tapt,2026-08-03T19:00,2026-08-04T07:00,2026-08-05T07:00
+L0066,C0165,nettside,,varmepumpe luft-luft,tapt,2026-08-04T12:20,2026-08-04T21:20,2026-08-05T21:20
+L0067,C0160,anbefaling,,varmepumpe luft-luft,tapt,2026-08-05T15:40,,
+L0068,C0020,anbefaling,,varmepumpe luft-vann,vunnet,2026-08-06T16:20,2026-08-07T01:20,2026-08-14T12:00
+L0069,C0171,anbefaling,,varmepumpe luft-luft,tapt,2026-08-07T09:00,,
+L0070,C0162,nettside,,varmepumpe bergvarme,tapt,2026-08-08T07:15,2026-08-08T15:15,2026-08-18T15:15
+L0071,C0024,nettside,,varmepumpe bergvarme,vunnet,2026-08-08T13:05,2026-08-09T03:05,2026-08-14T12:00
+L0072,C0164,facebook,,varmepumpe luft-vann,tapt,2026-08-08T16:40,2026-08-09T21:40,2026-08-09T21:40
+L0073,C0159,facebook,,reparasjon,tapt,2026-08-10T18:20,2026-08-11T20:20,2026-08-12T20:20
+L0074,C0161,nettside,,varmepumpe bergvarme,tapt,2026-08-11T07:40,2026-08-12T01:40,2026-08-14T01:40
+L0075,C0173,nettside,,varmepumpe luft-luft,tapt,2026-08-11T11:40,2026-08-11T17:40,2026-08-18T17:40
+L0076,C0157,anbefaling,,varmepumpe bergvarme,tapt,2026-08-11T12:30,2026-08-11T19:30,2026-08-11T19:30
+L0077,C0167,facebook,,varmepumpe luft-vann,tapt,2026-08-12T08:15,2026-08-12T10:15,2026-08-21T10:15
+L0078,C0169,nettside,,varmepumpe bergvarme,tapt,2026-08-13T16:45,2026-08-14T06:45,2026-08-19T06:45
+L0079,C0158,nettside,,reparasjon,tapt,2026-08-15T07:30,2026-08-16T10:30,2026-08-16T10:30
+L0080,C0016,facebook,K2,varmepumpe luft-luft,vunnet,2026-08-16T09:25,2026-08-16T21:25,2026-08-29T12:00
+L0081,C0079,facebook,K2,varmepumpe luft-vann,tapt,2026-08-16T17:00,2026-08-17T23:00,2026-08-23T23:00
+L0082,C0019,facebook,K2,varmepumpe luft-vann,vunnet,2026-08-16T17:50,2026-08-17T08:50,2026-08-27T12:00
+L0083,C0021,anbefaling,,varmepumpe luft-luft,vunnet,2026-08-17T12:05,2026-08-18T07:05,2026-08-31T12:00
+L0084,C0170,facebook,,varmepumpe luft-luft,tapt,2026-08-17T20:20,2026-08-19T02:20,2026-08-23T02:20
+L0085,C0086,facebook,K2,varmepumpe bergvarme,tapt,2026-08-19T08:20,2026-08-20T10:20,2026-08-23T10:20
+L0086,C0172,anbefaling,,service,tapt,2026-08-19T09:10,2026-08-19T15:10,2026-08-22T15:10
+L0087,C0018,facebook,K2,varmepumpe luft-vann,vunnet,2026-08-19T10:40,2026-08-20T06:40,2026-08-25T12:00
+L0088,C0088,facebook,K2,varmepumpe luft-vann,tapt,2026-08-19T14:10,2026-08-19T18:10,2026-08-25T18:10
+L0089,C0087,facebook,K2,varmepumpe luft-vann,tapt,2026-08-20T10:30,2026-08-20T17:30,2026-08-29T17:30
+L0090,C0084,facebook,K2,varmepumpe luft-vann,tapt,2026-08-21T18:30,2026-08-21T19:30,2026-08-28T19:30
+L0091,C0155,nettside,,varmepumpe bergvarme,tapt,2026-08-21T19:45,2026-08-22T06:45,2026-08-30T06:45
+L0092,C0085,facebook,K2,varmepumpe bergvarme,tapt,2026-08-22T10:40,2026-08-22T17:40,2026-09-01T17:40
+L0093,C0083,facebook,K2,varmepumpe luft-luft,tapt,2026-08-22T19:15,2026-08-23T10:15,2026-08-23T10:15
+L0094,C0042,anbefaling,,varmepumpe bergvarme,vunnet,2026-08-23T16:15,2026-08-23T17:15,2026-09-01T12:00
+L0095,C0027,nettside,,varmepumpe luft-luft,vunnet,2026-08-24T08:50,2026-08-24T23:50,2026-08-28T12:00
+L0096,C0034,facebook,K2,varmepumpe luft-luft,vunnet,2026-08-24T12:55,2026-08-24T13:55,2026-09-06T12:00
+L0097,C0156,nettside,,varmepumpe bergvarme,tapt,2026-08-25T16:10,2026-08-25T22:10,2026-09-02T22:10
+L0098,C0017,facebook,K2,varmepumpe bergvarme,vunnet,2026-08-26T11:30,2026-08-27T07:30,2026-08-31T12:00
+L0099,C0041,nettside,,varmepumpe luft-luft,vunnet,2026-08-27T10:40,2026-08-27T23:40,2026-09-08T12:00
+L0100,C0081,facebook,K2,varmepumpe luft-luft,tapt,2026-08-27T20:45,2026-08-28T19:45,2026-08-31T19:45
+L0101,C0080,facebook,K2,varmepumpe luft-luft,tapt,2026-08-28T10:30,2026-08-28T19:30,2026-09-03T19:30
+L0102,C0089,facebook,K2,varmepumpe luft-vann,tapt,2026-08-29T13:25,2026-08-30T01:25,2026-09-01T01:25
+L0103,C0082,facebook,K2,varmepumpe bergvarme,tapt,2026-08-31T10:35,2026-08-31T13:35,2026-08-31T13:35
+L0104,C0185,nettside,,service,tapt,2026-09-01T15:40,2026-09-02T04:40,2026-09-12T04:40
+L0105,C0108,facebook,K2,varmepumpe luft-vann,tapt,2026-09-01T20:40,2026-09-02T19:40,2026-09-09T19:40
+L0106,C0029,facebook,K2,varmepumpe luft-vann,vunnet,2026-09-02T14:05,2026-09-03T00:05,2026-09-06T12:00
+L0107,C0188,nettside,,varmepumpe luft-luft,tapt,2026-09-03T08:20,2026-09-06T10:20,2026-09-06T10:20
+L0108,C0092,facebook,K2,varmepumpe bergvarme,tapt,2026-09-03T08:40,2026-09-04T13:40,2026-09-06T13:40
+L0109,C0039,anbefaling,,varmepumpe luft-luft,vunnet,2026-09-03T11:05,2026-09-03T13:05,2026-09-16T12:00
+L0110,C0038,nettside,,varmepumpe luft-luft,vunnet,2026-09-03T16:55,2026-09-04T10:55,2026-09-10T12:00
+L0111,C0097,facebook,K2,varmepumpe bergvarme,tapt,2026-09-03T17:35,2026-09-03T19:35,2026-09-09T19:35
+L0112,C0028,facebook,K2,varmepumpe luft-luft,vunnet,2026-09-05T16:15,2026-09-06T01:15,2026-09-16T12:00
+L0113,C0035,facebook,K2,varmepumpe bergvarme,vunnet,2026-09-06T11:50,2026-09-06T22:50,2026-09-18T12:00
+L0114,C0186,facebook,,varmepumpe luft-luft,tapt,2026-09-06T17:00,2026-09-07T06:00,2026-09-08T06:00
+L0115,C0037,anbefaling,,varmepumpe luft-luft,vunnet,2026-09-07T11:25,2026-09-07T17:25,2026-09-11T12:00
+L0116,C0102,facebook,K2,varmepumpe luft-vann,tapt,2026-09-08T07:05,2026-09-12T04:05,2026-09-12T04:05
+L0117,C0177,anbefaling,,service,tapt,2026-09-09T11:50,2026-09-10T02:50,2026-09-19T02:50
+L0118,C0040,nettside,,varmepumpe bergvarme,vunnet,2026-09-09T17:55,2026-09-09T18:55,2026-09-13T12:00
+L0119,C0189,anbefaling,,varmepumpe bergvarme,tapt,2026-09-10T12:30,2026-09-10T14:30,2026-09-14T14:30
+L0120,C0181,facebook,,reparasjon,tapt,2026-09-10T21:20,2026-09-10T23:20,2026-09-16T23:20
+L0121,C0184,nettside,,varmepumpe luft-luft,tapt,2026-09-10T21:40,2026-09-12T03:40,2026-09-16T03:40
+L0122,C0036,facebook,K2,varmepumpe luft-luft,vunnet,2026-09-11T10:00,2026-09-11T20:00,2026-09-16T12:00
+L0123,C0178,facebook,,varmepumpe luft-luft,tapt,2026-09-12T10:10,2026-09-13T02:10,2026-09-17T02:10
+L0124,C0182,facebook,,reparasjon,tapt,2026-09-12T11:25,2026-09-13T08:25,2026-09-16T08:25
+L0125,C0095,facebook,K2,varmepumpe luft-vann,tapt,2026-09-12T12:25,2026-09-13T16:25,2026-09-18T16:25
+L0126,C0176,nettside,,varmepumpe luft-luft,tapt,2026-09-12T18:25,2026-09-12T19:25,2026-09-15T19:25
+L0127,C0031,facebook,K2,varmepumpe luft-luft,vunnet,2026-09-14T12:30,2026-09-14T16:30,2026-09-20T12:00
+L0128,C0106,facebook,K2,varmepumpe luft-luft,tapt,2026-09-15T07:20,2026-09-15T15:20,2026-09-22T15:20
+L0129,C0180,anbefaling,,varmepumpe luft-vann,tapt,2026-09-17T17:35,2026-09-18T14:35,2026-09-23T14:35
+L0130,C0096,facebook,K2,varmepumpe bergvarme,tapt,2026-09-17T21:20,2026-09-19T00:20,2026-09-28T00:20
+L0131,C0094,facebook,K2,varmepumpe luft-luft,tapt,2026-09-18T12:15,2026-09-19T13:15,2026-09-22T13:15
+L0132,C0033,facebook,K2,varmepumpe bergvarme,vunnet,2026-09-18T13:35,2026-09-19T04:35,2026-09-24T12:00
+L0133,C0183,facebook,,varmepumpe bergvarme,tapt,2026-09-18T17:25,2026-09-19T02:25,2026-09-28T02:25
+L0134,C0093,facebook,K2,varmepumpe bergvarme,tapt,2026-09-19T09:25,2026-09-19T17:25,2026-09-22T17:25
+L0135,C0030,facebook,K2,varmepumpe bergvarme,vunnet,2026-09-19T12:20,2026-09-20T01:20,2026-09-28T12:00
+L0136,C0043,anbefaling,,varmepumpe luft-luft,vunnet,2026-09-19T18:15,2026-09-20T04:15,2026-09-30T12:00
+L0137,C0090,facebook,K2,varmepumpe bergvarme,tapt,2026-09-19T21:20,2026-09-20T04:20,2026-09-22T04:20
+L0138,C0179,nettside,,varmepumpe bergvarme,tapt,2026-09-20T21:15,2026-09-21T05:15,2026-09-23T05:15
+L0139,C0103,facebook,K2,varmepumpe luft-vann,tapt,2026-09-21T19:15,2026-09-22T23:15,2026-09-30T23:15
+L0140,C0107,facebook,K2,varmepumpe luft-luft,tapt,2026-09-22T10:15,2026-09-22T13:15,2026-09-30T13:15
+L0141,C0099,facebook,K2,varmepumpe luft-vann,tapt,2026-09-22T18:30,2026-09-23T15:30,2026-09-29T15:30
+L0142,C0032,facebook,K2,varmepumpe bergvarme,vunnet,2026-09-22T19:25,2026-09-23T11:25,2026-09-30T12:00
+L0143,C0175,facebook,,varmepumpe luft-luft,tapt,2026-09-23T08:45,2026-09-23T11:45,2026-09-25T11:45
+L0144,C0101,facebook,K2,varmepumpe luft-vann,tapt,2026-09-23T16:20,2026-09-24T21:20,2026-09-27T21:20
+L0145,C0044,facebook,K2,varmepumpe luft-vann,vunnet,2026-09-24T08:35,2026-09-24T11:35,2026-10-04T12:00
+L0146,C0110,facebook,K2,varmepumpe bergvarme,tapt,2026-09-24T09:05,2026-09-25T12:05,2026-09-27T12:05
+L0147,C0174,anbefaling,,varmepumpe luft-vann,tapt,2026-09-25T14:35,2026-09-25T17:35,2026-10-01T17:35
+L0148,C0104,facebook,K2,varmepumpe luft-luft,tapt,2026-09-25T20:10,2026-09-26T06:10,2026-09-29T06:10
+L0149,C0098,facebook,K2,varmepumpe luft-luft,tapt,2026-09-26T07:10,2026-09-27T01:10,2026-10-03T01:10
+L0150,C0100,facebook,K2,varmepumpe luft-vann,tapt,2026-09-26T11:05,2026-09-27T09:05,2026-10-07T09:05
+L0151,C0091,facebook,K2,varmepumpe bergvarme,tapt,2026-09-27T07:55,2026-09-28T06:55,2026-10-08T06:55
+L0152,C0109,facebook,K2,varmepumpe luft-luft,tapt,2026-09-27T21:55,2026-09-27T23:55,2026-09-28T23:55
+L0153,C0105,facebook,K2,varmepumpe luft-luft,tapt,2026-09-29T11:25,2026-09-29T17:25,2026-10-03T17:25
+L0154,C0045,nettside,,varmepumpe luft-vann,vunnet,2026-09-29T16:30,2026-09-30T05:30,2026-10-10T12:00
+L0155,C0187,anbefaling,,reparasjon,tapt,2026-09-30T18:35,2026-10-01T17:35,2026-10-06T17:35
+L0156,C0192,nettside,,varmepumpe luft-luft,tapt,2026-10-01T10:05,,
+L0157,C0047,nettside,,varmepumpe luft-vann,vunnet,2026-10-04T10:55,2026-10-04T15:55,2026-10-17T12:00
+L0158,C0199,anbefaling,,varmepumpe luft-luft,tapt,2026-10-07T13:15,2026-10-08T14:15,2026-10-09T14:15
+L0159,C0046,nettside,,varmepumpe luft-vann,vunnet,2026-10-08T09:30,2026-10-08T15:30,2026-10-14T12:00
+L0160,C0208,nettside,,varmepumpe luft-vann,tapt,2026-10-09T20:00,2026-10-10T23:00,2026-10-12T23:00
+L0161,C0193,anbefaling,,varmepumpe bergvarme,tapt,2026-10-10T13:25,,
+L0162,C0190,nettside,,varmepumpe luft-luft,tapt,2026-10-10T19:55,2026-10-15T18:55,2026-10-15T18:55
+L0163,C0206,nettside,,varmepumpe luft-luft,tapt,2026-10-11T10:00,2026-10-11T19:00,2026-10-15T19:00
+L0164,C0198,anbefaling,,varmepumpe luft-vann,tapt,2026-10-15T08:40,2026-10-18T12:40,2026-10-18T12:40
+L0165,C0048,nettside,,varmepumpe luft-vann,vunnet,2026-10-15T16:10,2026-10-16T09:10,2026-10-19T12:00
+L0166,C0197,nettside,,varmepumpe luft-vann,tapt,2026-10-16T21:25,2026-10-17T11:25,2026-10-18T11:25
+L0167,C0200,anbefaling,,varmepumpe luft-luft,tapt,2026-10-17T08:05,,
+L0168,C0196,nettside,,varmepumpe bergvarme,tapt,2026-10-17T20:30,2026-10-21T08:30,2026-10-21T08:30
+L0169,C0205,facebook,,service,tapt,2026-10-18T21:20,2026-10-19T05:20,2026-10-26T05:20
+L0170,C0195,facebook,,service,tapt,2026-10-22T16:20,2026-10-22T18:20,2026-10-29T18:20
+L0171,C0204,anbefaling,,service,tapt,2026-10-22T17:40,2026-10-23T09:40,2026-10-23T09:40
+L0172,C0191,anbefaling,,service,tapt,2026-10-26T12:55,2026-10-26T15:55,2026-10-29T15:55
+L0173,C0194,anbefaling,,reparasjon,tapt,2026-10-26T13:45,,
+L0174,C0207,nettside,,varmepumpe luft-luft,tapt,2026-10-27T21:55,2026-10-28T00:55,2026-11-04T00:55
+L0175,C0201,nettside,,varmepumpe bergvarme,tapt,2026-10-28T16:15,2026-10-28T18:15,2026-11-05T18:15
+L0176,C0202,anbefaling,,varmepumpe bergvarme,tapt,2026-10-28T19:45,,
+L0177,C0203,facebook,,service,tapt,2026-10-29T17:15,2026-11-03T15:15,2026-11-03T15:15
+L0178,C0062,nettside,,varmepumpe luft-luft,vunnet,2026-10-30T15:30,2026-10-30T18:30,2026-11-09T12:00
+L0179,C0057,google,K3,varmepumpe luft-vann,vunnet,2026-11-02T08:05,2026-11-02T12:05,2026-11-12T12:00
+L0180,C0052,google,K3,varmepumpe luft-vann,vunnet,2026-11-02T13:30,2026-11-02T23:30,2026-11-09T12:00
+L0181,C0214,anbefaling,,varmepumpe luft-luft,tilbud,2026-11-02T14:40,2026-11-02T17:40,2026-11-29T09:00
+L0182,C0209,facebook,,varmepumpe luft-vann,tapt,2026-11-02T18:20,2026-11-03T17:20,2026-11-07T17:20
+L0183,C0218,facebook,,varmepumpe luft-luft,kontaktet,2026-11-02T20:15,2026-11-03T05:15,2026-11-30T10:00
+L0184,C0112,google,K3,varmepumpe luft-vann,kontaktet,2026-11-03T07:45,2026-11-03T12:45,2026-11-30T10:00
+L0185,C0123,google,K3,varmepumpe luft-luft,kontaktet,2026-11-04T11:05,2026-11-04T16:05,2026-11-29T11:00
+L0186,C0061,anbefaling,,varmepumpe luft-luft,vunnet,2026-11-04T15:50,2026-11-05T03:50,2026-11-09T12:00
+L0187,C0049,google,K3,varmepumpe luft-luft,vunnet,2026-11-05T09:50,2026-11-06T02:50,2026-11-16T12:00
+L0188,C0114,google,K3,varmepumpe bergvarme,kontaktet,2026-11-06T10:15,2026-11-06T14:15,2026-11-29T06:00
+L0189,C0222,nettside,,reparasjon,tilbud,2026-11-06T11:30,2026-11-06T15:30,2026-11-29T13:00
+L0190,C0126,google,K3,varmepumpe luft-luft,kontaktet,2026-11-06T14:20,2026-11-06T15:20,2026-11-29T09:00
+L0191,C0118,google,K3,varmepumpe luft-vann,tilbud,2026-11-07T07:55,2026-11-07T16:55,2026-11-29T09:00
+L0192,C0221,anbefaling,,service,tilbud,2026-11-08T07:25,2026-11-08T09:25,2026-11-29T19:00
+L0193,C0210,nettside,,varmepumpe luft-vann,ny,2026-11-08T15:45,,
+L0194,C0220,nettside,,reparasjon,tapt,2026-11-08T20:00,2026-11-09T04:00,2026-11-16T04:00
+L0195,C0212,nettside,,varmepumpe luft-vann,kontaktet,2026-11-09T16:55,2026-11-09T22:55,2026-11-30T01:00
+L0196,C0224,nettside,,varmepumpe luft-luft,kontaktet,2026-11-09T17:10,2026-11-09T20:10,2026-11-29T21:00
+L0197,C0111,google,K3,varmepumpe bergvarme,ny,2026-11-09T21:10,,
+L0198,C0225,anbefaling,,service,kontaktet,2026-11-10T16:20,2026-11-10T23:20,2026-11-29T14:00
+L0199,C0063,anbefaling,,varmepumpe luft-luft,vunnet,2026-11-10T18:40,2026-11-11T00:40,2026-11-16T12:00
+L0200,C0058,google,K3,varmepumpe luft-vann,vunnet,2026-11-10T20:20,2026-11-11T04:20,2026-11-13T12:00
+L0201,C0051,google,K3,varmepumpe luft-luft,vunnet,2026-11-11T15:35,2026-11-11T18:35,2026-11-21T12:00
+L0202,C0055,google,K3,varmepumpe bergvarme,vunnet,2026-11-11T20:20,2026-11-12T16:20,2026-11-20T12:00
+L0203,C0122,google,K3,varmepumpe luft-luft,kontaktet,2026-11-11T20:30,2026-11-12T00:30,2026-11-29T18:00
+L0204,C0050,google,K3,varmepumpe bergvarme,vunnet,2026-11-12T08:00,2026-11-13T01:00,2026-11-23T12:00
+L0205,C0217,nettside,,varmepumpe luft-luft,kontaktet,2026-11-13T11:00,2026-11-13T18:00,2026-11-30T03:00
+L0206,C0054,google,K3,varmepumpe luft-vann,vunnet,2026-11-14T08:30,2026-11-14T14:30,2026-11-26T12:00
+L0207,C0060,google,K3,varmepumpe luft-luft,vunnet,2026-11-14T17:40,2026-11-15T07:40,2026-11-25T12:00
+L0208,C0115,google,K3,varmepumpe luft-luft,kontaktet,2026-11-16T12:10,2026-11-16T22:10,2026-11-29T07:00
+L0209,C0215,nettside,,service,kontaktet,2026-11-16T13:55,2026-11-16T23:55,2026-11-29T14:00
+L0210,C0116,google,K3,varmepumpe luft-luft,ny,2026-11-16T16:30,,
+L0211,C0053,google,K3,varmepumpe bergvarme,vunnet,2026-11-17T10:45,2026-11-17T12:45,2026-11-21T12:00
+L0212,C0213,nettside,,reparasjon,kontaktet,2026-11-18T08:30,2026-11-18T18:30,2026-11-29T14:00
+L0213,C0121,google,K3,varmepumpe luft-luft,kontaktet,2026-11-18T12:20,2026-11-19T00:20,2026-11-29T22:00
+L0214,C0056,google,K3,varmepumpe luft-luft,vunnet,2026-11-18T12:45,2026-11-19T08:45,2026-11-26T12:00
+L0215,C0211,nettside,,service,kontaktet,2026-11-19T08:50,2026-11-19T13:50,2026-11-29T10:00
+L0216,C0219,nettside,,varmepumpe bergvarme,kontaktet,2026-11-19T12:20,2026-11-20T01:20,2026-11-27T11:00
+L0217,C0124,google,K3,varmepumpe bergvarme,tilbud,2026-11-20T14:00,2026-11-20T19:00,2026-11-27T23:00
+L0218,C0119,google,K3,varmepumpe luft-luft,kontaktet,2026-11-22T10:15,2026-11-22T19:15,2026-11-30T12:00
+L0219,C0120,google,K3,varmepumpe luft-luft,kontaktet,2026-11-22T13:10,2026-11-22T21:10,2026-11-29T23:00
+L0220,C0059,google,K3,varmepumpe luft-vann,vunnet,2026-11-22T16:20,2026-11-22T18:20,2026-11-28T12:00
+L0221,C0223,facebook,,varmepumpe luft-luft,tilbud,2026-11-22T20:15,2026-11-23T03:15,2026-11-29T04:00
+L0222,C0117,google,K3,varmepumpe luft-vann,kontaktet,2026-11-23T17:00,2026-11-23T19:00,2026-11-25T08:00
+L0223,C0216,facebook,,varmepumpe luft-luft,ny,2026-11-24T17:00,,
+L0224,C0125,google,K3,varmepumpe luft-vann,kontaktet,2026-11-25T07:15,2026-11-25T08:15,2026-11-30T10:00
+L0225,C0113,google,K3,varmepumpe luft-luft,tilbud,2026-11-25T15:45,2026-11-25T19:45,2026-11-30T03:00
