@@ -5,6 +5,7 @@ questions about sales, campaigns and customers in plain Norwegian, and gets AI-d
 customer inquiries that **a person approves before anything is sent**.
 
 **Live demo:** [vekstpilot-ai-lime.vercel.app](https://vekstpilot-ai-lime.vercel.app)
+(in English: [/en](https://vekstpilot-ai-lime.vercel.app/en), or use the NO/EN switch in the header)
 
 > **All data is fictional.** "Romsdal Varme AS", a heat pump company in Molde, is made up, and so
 > are its customers and numbers. The demo is public, so it has a question limit and a spending cap.
@@ -22,6 +23,7 @@ I built VekstPilot AI as part of my application for the Technology Advisor role 
 | **Oversikt** (`/`) | **Ukens prioriteringer:** one click, and an agent looks at sales, campaigns, leads and inquiries and picks the three things to do this week, each with the number behind it. Below that: key numbers for November, revenue per month (October has no campaign, and you can see the dip), and campaigns by cost per sale. Links open the agents with a question already asked. |
 | **Analyse** (`/analyse`) | Ask anything, e.g. *"Hvorfor falt salget i oktober?"*. The agent fetches data with tools before it answers, and **every tool call is shown live**. Click one to see the exact input and the result Claude got back. |
 | **Innboks** (`/innboks`) | A second agent reads each customer inquiry, looks up the company's own facts, and drafts a reply with a category, a priority and whether a person should take over. **You edit, approve or reject.** Nothing is ever sent (approved = "sendt (simulert)"). You can also type your own inquiry, such as a complaint or an attempt to trick it into a discount. |
+| **NO/EN switch** | Every page also exists in English under `/en`. The agents then explain in English, but a drafted reply stays in the customer's language. The Norwegian prompts are unchanged; the English mode only adds a short instruction. |
 
 ## How it works
 
@@ -69,8 +71,8 @@ I built this in a few hours with Claude Code, in small, reviewed steps:
 1. **Plan mode first** for every milestone: Claude proposes a plan, I review and adjust it, then
    it builds. `PLAN.md` is the overall plan.
 2. **`CLAUDE.md`** holds the project rules every session follows. Examples: never put keys in code,
-   all data is fictional, tools compute and Claude explains, Norwegian in the UI and English in
-   code.
+   all data is fictional, tools compute and Claude explains, user-facing text in both Norwegian
+   and English (in `lib/i18n.ts`), and English in code.
 3. **One pull request per milestone**, each reviewed automatically by Claude through GitHub Actions
    (`.github/workflows/claude-code-review.yml`), with a Vercel preview link to click through
    before merging. Merging deploys to production.
@@ -85,6 +87,8 @@ I built this in a few hours with Claude Code, in small, reviewed steps:
    | #7 | Claude Code skill and subagent |
    | #8 | This README |
    | #9 | Weekly growth brief |
+   | #10 | README: live link, personal note |
+   | #11 | English version (NO/EN switch) |
 4. **An eval as a test suite for the agents** (`npm run eval`): real questions against the real
    API, checked for the planted facts. Latest result: **analysis agent 5/5, inquiry agent 3/3**
    (including the complaint and the prompt injection), **weekly brief 1/1**.
