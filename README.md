@@ -4,13 +4,12 @@ An AI growth assistant for small Norwegian businesses. The owner sees their key 
 questions about sales, campaigns and customers in plain Norwegian, and gets AI-drafted replies to
 customer inquiries that **a person approves before anything is sent**.
 
-**Live demo:** LIVE_URL_HERE
+**Live demo:** [vekstpilot-ai-lime.vercel.app](https://vekstpilot-ai-lime.vercel.app)
 
 > **All data is fictional.** "Romsdal Varme AS", a heat pump company in Molde, is made up, and so
 > are its customers and numbers. The demo is public, so it has a question limit and a spending cap.
 
-<!-- PERSONAL NOTE: replace this comment with 2–3 sentences in your own words: why you built
-     this, and what you wanted to learn. -->
+I built VekstPilot AI as part of my application for the Technology Advisor role at TIBE Molde. I wanted to show how I can use AI agents to build a technical solution for the kind of challenges a small business faces, using the fictional company Romsdal Varme AS: customer inquiries that go unanswered, and not knowing which marketing actually pays off.
 
 | Dashboard | Analysis agent | Inquiries + approval |
 |---|---|---|
@@ -20,7 +19,7 @@ customer inquiries that **a person approves before anything is sent**.
 
 | Page | What happens |
 |---|---|
-| **Oversikt** (`/`) | Key numbers for November, revenue per month (October has no campaign, and you can see the dip), campaigns by cost per sale. Links open the agents with a question already asked. |
+| **Oversikt** (`/`) | **Ukens prioriteringer:** one click, and an agent looks at sales, campaigns, leads and inquiries and picks the three things to do this week, each with the number behind it. Below that: key numbers for November, revenue per month (October has no campaign, and you can see the dip), and campaigns by cost per sale. Links open the agents with a question already asked. |
 | **Analyse** (`/analyse`) | Ask anything, e.g. *"Hvorfor falt salget i oktober?"*. The agent fetches data with tools before it answers, and **every tool call is shown live**. Click one to see the exact input and the result Claude got back. |
 | **Innboks** (`/innboks`) | A second agent reads each customer inquiry, looks up the company's own facts, and drafts a reply with a category, a priority and whether a person should take over. **You edit, approve or reject.** Nothing is ever sent (approved = "sendt (simulert)"). You can also type your own inquiry, such as a complaint or an attempt to trick it into a discount. |
 
@@ -40,9 +39,11 @@ flowchart LR
   tool definitions to Claude, runs the tools Claude asks for, sends the results back, and repeats
   until Claude answers. It yields events (tool call, tool result, text) that the API route streams
   to the browser line by line.
-- **Two agents, one loop.** An agent is just `{ system prompt, tools }`. The analysis agent has
-  four read-only data tools. The inquiry agent has `lookup_company_info` (read-only) and
-  `draft_reply`, which doesn't send anything; it only puts the draft in the approval queue.
+- **Three agent modes, one loop.** An agent is just `{ system prompt, tools }`. The analysis agent
+  has four read-only data tools. The weekly brief uses the same tools with a different prompt
+  (the data rules are shared, only the answer format differs). The inquiry agent has
+  `lookup_company_info` (read-only) and `draft_reply`, which doesn't send anything; it only puts
+  the draft in the approval queue.
 - **One zod schema per tool** (`lib/agent/toolkit.ts`) is used twice: converted to JSON Schema
   to describe the tool to Claude, and to validate whatever Claude sends back.
 - **The dashboard calls the same tools** directly, without AI, so the dashboard and the agent can
@@ -82,15 +83,20 @@ I built this in about two days with Claude Code, in small, reviewed steps:
    | #5 | Inquiry agent and approval queue |
    | #6 | Dashboard |
    | #7 | Claude Code skill and subagent |
+   | #8 | This README |
+   | #9 | Weekly growth brief |
 4. **An eval as a test suite for the agents** (`npm run eval`): real questions against the real
    API, checked for the planted facts. Latest result: **analysis agent 5/5, inquiry agent 3/3**
-   (including the complaint and the prompt injection).
+   (including the complaint and the prompt injection), **weekly brief 1/1**.
 5. **My own Claude Code extensions**, committed in `.claude/`:
    - **`/eval-check` skill:** runs the data check, typecheck, lint and build, asks before the
      paid eval, and reports *READY / NOT READY* with the file and line of each failure.
    - **`data-guardian` subagent:** a read-only reviewer that checks the planted numbers agree
      across the seed, the tests and the company info. I tested it by changing one number in the
      seed only. It found all five places that depended on it and computed the new percentage.
+     It also caught a real gap while I built the weekly brief: the "6 unanswered inquiries"
+     shown on the dashboard came from a random draw in the seed and wasn't checked anywhere.
+     Now it is.
 
 The code was written with Claude. I made the decisions, reviewed every plan and PR, and tested
 each feature in the browser.
