@@ -5,11 +5,13 @@
 // is built once at deploy time and costs nothing to show.
 
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { AskCard, CampaignTable, KpiCard, Panel, askHref } from "@/components/dashboard";
 import { GrowthBrief } from "@/components/growth-brief";
 import { RevenueChart } from "@/components/revenue-chart";
-import { executeTool, nok } from "@/lib/agent/tools";
+import { executeTool } from "@/lib/agent/tools";
 import { DATA_COVERAGE } from "@/lib/data";
+import { MONTHS, TEXT, isLang, localePath, money, signedPct } from "@/lib/i18n";
 
 type SalesRow = { key: string; label: string; revenue_nok: number };
 type Sales = {
@@ -28,12 +30,15 @@ function tool<T>(name: string, input: object): T {
   return outcome.result as T;
 }
 
-const signed = (n: number) => (n > 0 ? `+${n}` : String(n)).replace(".", ",").replace("-", "−");
-const shortMonth = (label: string) => label.slice(0, 3);
+const signed = (n: number) => (n > 0 ? `+${n}` : String(n)).replace("-", "−");
 
-const LEADS_QUESTION = "Hvilke kunder bør vi følge opp denne uken?";
+export default async function Home({ params }: PageProps<"/[lang]">) {
+  const { lang } = await params;
+  if (!isLang(lang)) notFound();
+  const t = TEXT[lang];
+  const d = t.dashboard;
+  const nok = (n: number) => money(n, lang);
 
-export default function Home() {
   const lastMonth = { from: "2026-11-01", to: DATA_COVERAGE.to };
 
   const months = tool<Sales>("get_sales", { ...DATA_COVERAGE, group_by: "month" });
@@ -49,73 +54,71 @@ export default function Home() {
       .map((p) => p.from.slice(0, 7)),
   );
   const bars = months.rows.map((row) => ({
-    label: shortMonth(row.label),
+    label: MONTHS[lang][Number(row.key.slice(5, 7)) - 1].slice(0, 3),
     value: row.revenue_nok,
-    note: wholeMonthsWithoutCampaign.has(row.key) ? "Ingen kampanje" : undefined,
+    note: wholeMonthsWithoutCampaign.has(row.key) ? d.noCampaign : undefined,
   }));
 
   const change = november.previous_period;
 
   return (
     <div className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">
-      <h1 className="text-xl font-semibold tracking-tight">Oversikt</h1>
-      <p className="mt-1 text-sm text-zinc-600">
-        Romsdal Varme AS · tall per 30. november 2026. Alle tall er fiktive demodata og hentes med de samme verktøyene
-        som AI-agentene bruker.
-      </p>
+      <h1 className="text-xl font-semibold tracking-tight">{d.title}</h1>
+      <p className="mt-1 text-sm text-zinc-600">{d.intro}</p>
 
       <div className="mt-5">
-        <GrowthBrief leadsHref={askHref(LEADS_QUESTION)} />
+        <GrowthBrief lang={lang} leadsHref={askHref(lang, t.questions.leads)} />
       </div>
 
       <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <KpiCard
-          title="Omsetning november"
+          title={d.revenue}
           value={nok(november.total_nok)}
-          detail={change?.change_pct != null ? `${signed(change.change_pct)} % fra oktober` : undefined}
+          detail={change?.change_pct != null ? d.fromOctober(signedPct(change.change_pct, lang)) : undefined}
         />
         <KpiCard
-          title="Varmepumper solgt i november"
+          title={d.pumps}
           value={String(november.heat_pumps_sold)}
-          detail={change ? `${signed(change.heat_pumps_change)} fra oktober` : undefined}
+          detail={change ? d.fromOctober(signed(change.heat_pumps_change)) : undefined}
         />
         <KpiCard
-          title="Leads uten oppfølging"
+          title={d.leads}
           value={String(staleLeads.count)}
-          detail="Åpne, ingen kontakt på 48+ timer"
-          href={askHref(LEADS_QUESTION)}
-          linkText="Hvem bør vi ringe?"
+          detail={d.leadsDetail}
+          href={askHref(lang, t.questions.leads)}
+          linkText={d.leadsLink}
           attention={staleLeads.count > 0}
         />
         <KpiCard
-          title="Ubesvarte henvendelser"
+          title={d.inquiries}
           value={String(inquiries.unhandled)}
-          detail="Fra kunder i november"
-          href="/innboks"
-          linkText="Lag svarutkast"
+          detail={d.inquiriesDetail}
+          href={localePath(lang, "/innboks")}
+          linkText={d.inquiriesLink}
           attention={inquiries.unhandled > 0}
         />
       </div>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
         <div>
-          <Panel title="Omsetning per måned, juni–november 2026">
-            <RevenueChart bars={bars} />
+          <Panel title={d.chartTitle}>
+            <RevenueChart bars={bars} label={d.chartLabel} format={nok} />
             <p className="mt-4 text-sm text-zinc-600">
-              Totalt {nok(months.total_nok)} og {months.heat_pumps_sold} varmepumper.{" "}
-              <Link href={askHref("Hvorfor falt salget i oktober?")} className="font-medium text-emerald-700 hover:text-emerald-900">
-                Hvorfor falt oktober? Spør analyseagenten →
+              {d.totals(nok(months.total_nok), months.heat_pumps_sold)}{" "}
+              <Link href={askHref(lang, t.questions.october)} className="font-medium text-emerald-700 hover:text-emerald-900">
+                {d.whyOctober} →
               </Link>
             </p>
           </Panel>
         </div>
         <div>
-          <Panel title="Kampanjer">
+          <Panel title={d.campaigns}>
             <CampaignTable
+              headings={d.table}
               rows={campaigns.campaigns.map((c) => ({
                 name: c.name,
                 channel: c.channel === "google" ? "Google" : "Facebook",
-                status: c.status,
+                status: d.campaignStatus[c.status] ?? c.status,
                 spend: nok(c.spend_nok),
                 sales: c.sales,
                 costPerSale: c.cost_per_sale_nok === null ? "–" : nok(c.cost_per_sale_nok),
@@ -126,23 +129,11 @@ export default function Home() {
         </div>
       </div>
 
-      <h2 className="mt-8 font-semibold tracking-tight">Spør agentene</h2>
+      <h2 className="mt-8 font-semibold tracking-tight">{d.askTitle}</h2>
       <div className="mt-3 grid gap-3 sm:grid-cols-3">
-        <AskCard
-          href={askHref("Hvilken kampanje gir best avkastning?")}
-          title="Hvilken kampanje gir best avkastning?"
-          text="Analyseagenten sammenligner kostnad per salg og konvertering."
-        />
-        <AskCard
-          href={askHref("Hva spør kundene oss mest om?")}
-          title="Hva spør kundene oss mest om?"
-          text="Analyseagenten går gjennom henvendelsene og finner mønstrene."
-        />
-        <AskCard
-          href="/innboks"
-          title="Svar på henvendelser"
-          text="Henvendelsesagenten lager svarutkast. Du godkjenner før noe sendes."
-        />
+        <AskCard href={askHref(lang, t.questions.campaign)} title={t.questions.campaign} text={d.askCampaign} />
+        <AskCard href={askHref(lang, t.questions.topics)} title={t.questions.topics} text={d.askTopics} />
+        <AskCard href={localePath(lang, "/innboks")} title={d.askInbox.title} text={d.askInbox.text} />
       </div>
     </div>
   );

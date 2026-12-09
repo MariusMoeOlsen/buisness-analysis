@@ -31,9 +31,12 @@ Next.js 16 (App Router, TypeScript, Tailwind 4) · `@anthropic-ai/sdk` with a pl
 | `data/*.csv` | Generated demo data. Do not edit by hand |
 | `scripts/seed.ts`, `scripts/planted-facts.ts` | Generate the CSVs and check the planted facts |
 | `scripts/eval-agent.ts` | Test questions against the live agent |
-| `app/page.tsx` | Dashboard (front page): numbers from the same `executeTool` the agent uses, no AI calls |
+| `lib/i18n.ts` | Norwegian/English: every UI text in both languages (`TEXT`), `localePath`, `money` |
+| `proxy.ts` | Language URLs: `/…` is Norwegian (rewritten to `app/[lang]` with `no`), `/en/…` is English |
+| `app/[lang]/page.tsx` | Dashboard (front page): numbers from the same `executeTool` the agent uses, no AI calls |
 | `components/dashboard.tsx`, `components/revenue-chart.tsx` | Dashboard pieces; the chart is plain HTML bars (no chart library) |
 | `components/agent-chat.tsx` | Analysis chat UI (`/analyse?q=…` asks a question once on load) |
+| `components/language-switch.tsx` | The NO/EN link in the header |
 | `components/inbox.tsx` | `/innboks`: inquiries + approval queue (state in localStorage) |
 | `components/agent-ui.tsx` | Shared: tool-call cards and the NDJSON stream reader |
 
@@ -56,5 +59,5 @@ Next.js 16 (App Router, TypeScript, Tailwind 4) · `@anthropic-ai/sdk` with a pl
 - **Tools compute, Claude explains.** Tools return finished totals, differences and percentages. Don't make the model do arithmetic.
 - **Agent tools are read-only.** Anything that acts (e.g. sending a reply) must go through human approval.
 - **Change data only through `scripts/seed.ts`.** If you change a planted number, update `scripts/planted-facts.ts` and `scripts/eval-agent.ts` too.
-- **Use Norwegian (bokmål) for user-facing text, and English for code, comments and docs.**
+- **User-facing text goes in `lib/i18n.ts`, in both Norwegian (bokmål, the default) and English.** Code, comments and docs are in English. The demo data and the agents' core prompts stay Norwegian; `english` in `AgentConfig` adds the language note for `/en`.
 - **Keep it explainable.** Prefer a few clear lines over a clever abstraction or a new dependency.

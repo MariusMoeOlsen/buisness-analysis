@@ -50,3 +50,11 @@ Svarformat (følg det nøyaktig, i markdown):
 **Dette ser jeg ikke:** én setning om hva dataene ikke dekker (for eksempel fortjeneste og kostnader).
 
 Ikke noe mer enn dette. Norsk bokmål. ${NUMBER_FORMAT}`;
+
+// Added after the instructions above when the visitor reads the English site.
+// The rules stay the same; only the language and number format change.
+const ENGLISH_FORMAT = `Write amounts as "NOK 371,000", percentages as "27.5%" and months as "October 2026".`;
+
+export const ENGLISH_ANSWERS = `LANGUAGE: The user reads the English version of the site. Answer in clear, plain English instead of Norwegian, with the same structure as above. ${ENGLISH_FORMAT} Names from the data (campaigns, customers, topics) stay as they are.`;
+
+export const ENGLISH_BRIEF = `LANGUAGE: The user reads the English version of the site. Write the brief in clear, plain English with the same structure, using the headings "**Status:**" and "**What I can't see:**". ${ENGLISH_FORMAT} Names from the data (campaigns, customers, topics) stay as they are.`;

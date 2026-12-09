@@ -6,6 +6,7 @@ import { z } from "zod";
 import { COMPANY_INFO, COMPANY_TOPICS } from "../company-info";
 import type { AgentConfig } from "./run-agent";
 import { createToolkit, type ToolSpec } from "./toolkit";
+import { TEXT, type Lang } from "../i18n";
 
 export const INQUIRY_SYSTEM_PROMPT = `Du er kundeserviceassistent for Romsdal Varme AS, et firma i Molde som selger, monterer og servicer varmepumper. Du får én kundehenvendelse om gangen og skal lage et svarutkast som et menneske godkjenner før noe sendes.
 
@@ -21,6 +22,10 @@ Regler:
 - Kategori: "salgsmulighet" (vil kjøpe eller spør om pris, tilbud, finansiering), "support" (service, feil, bruk), "klage", "annet".
 - Prioritet: "høy" for klager, sikkerhet og anlegg som ikke virker om vinteren; "middels" for salgsmuligheter og servicebestillinger; "lav" for generelle spørsmål.
 - Svaret skal være kort (3–6 setninger), vennlig, på norsk bokmål, med kundens fornavn i hilsenen og signert «Med vennlig hilsen, Romsdal Varme AS». Ingen markdown.`;
+
+// Added when the person approving the drafts reads the English site. The reply
+// still goes to the customer, so it follows the customer's language.
+const ENGLISH_INQUIRY = `LANGUAGE: The person who approves the drafts reads the English version of the site. Write "reason" in English. Write "reply" in the customer's language: Norwegian bokmål if the inquiry is in Norwegian, English if it is in English.`;
 
 // ---------------------------------------------------------------------------
 // Tools
@@ -47,26 +52,27 @@ const TOOLS: Record<string, ToolSpec> = {
     description:
       "Read-only. Returns Romsdal Varme AS's own facts for one topic: prices, financing and Enova, installation and waiting time, service agreements, faults and repairs, saving electricity, or about the company. Only promise what these facts say.",
     schema: LookupInput,
-    run: ({ topic }: z.infer<typeof LookupInput>) => ({
+    run: ({ topic }: z.infer<typeof LookupInput>, lang: Lang) => ({
       result: { topic, facts: COMPANY_INFO[topic] },
-      summary: `${COMPANY_INFO[topic].length} fakta`,
+      summary: `${COMPANY_INFO[topic].length} ${lang === "en" ? "facts" : "fakta"}`,
     }),
-    label: ({ topic }: z.infer<typeof LookupInput>) => `Firmainfo: ${topic}`,
+    label: ({ topic }: z.infer<typeof LookupInput>, lang: Lang) => `${lang === "en" ? "Company info" : "Firmainfo"}: ${topic}`,
   },
   draft_reply: {
     description:
       "Puts the finished draft in the approval queue. Does NOT send anything: a person approves, edits or rejects it. Call exactly once, as the last step.",
     schema: DraftInput,
-    run: (draft: Draft) => ({
+    run: (draft: Draft, lang: Lang) => ({
       result: { status: "lagt i godkjenningskøen", draft },
-      summary: `${draft.category}, ${draft.priority} prioritet${draft.escalate ? ", eskaleres" : ""}`,
+      summary: `${TEXT[lang].inbox.categories[draft.category]}, ${TEXT[lang].inbox.priority(draft.priority)}${draft.escalate ? (lang === "en" ? ", escalate" : ", eskaleres") : ""}`,
     }),
-    label: () => "Svarutkast til godkjenning",
+    label: (_draft: Draft, lang: Lang) => (lang === "en" ? "Draft reply for approval" : "Svarutkast til godkjenning"),
   },
 };
 
 export const inquiryAgent: AgentConfig = {
   system: INQUIRY_SYSTEM_PROMPT,
+  english: ENGLISH_INQUIRY,
   ...createToolkit(TOOLS),
   // The draft is the result: stop the loop as soon as it's made.
   finishTool: "draft_reply",

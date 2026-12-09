@@ -5,12 +5,14 @@
 
 import { z } from "zod";
 import type { BetaTool } from "@anthropic-ai/sdk/resources/beta/messages/messages";
+import type { Lang } from "../i18n";
 
 export type ToolSpec = {
   description: string;
   schema: z.ZodType;
-  run: (input: never) => { result: object; summary: string };
-  label: (input: never) => string;
+  /** `lang` only changes the short summary shown in the UI, never the result Claude reads. */
+  run: (input: never, lang: Lang) => { result: object; summary: string };
+  label: (input: never, lang: Lang) => string;
 };
 
 export type ToolOutcome =
@@ -19,7 +21,7 @@ export type ToolOutcome =
 
 export type Toolkit = {
   toolDefinitions: BetaTool[];
-  executeTool: (name: string, input: unknown) => ToolOutcome;
+  executeTool: (name: string, input: unknown, lang?: Lang) => ToolOutcome;
 };
 
 function toInputSchema(schema: z.ZodType): BetaTool["input_schema"] {
@@ -40,21 +42,21 @@ export function createToolkit(tools: Record<string, ToolSpec>): Toolkit {
   }));
 
   /** Validates the input Claude sent and runs the tool. Never throws. */
-  function executeTool(name: string, input: unknown): ToolOutcome {
+  function executeTool(name: string, input: unknown, lang: Lang = "no"): ToolOutcome {
     const spec = tools[name];
-    if (!spec) return { ok: false, label: name, summary: "Ukjent verktøy", error: `Unknown tool: ${name}` };
+    if (!spec) return { ok: false, label: name, summary: lang === "en" ? "Unknown tool" : "Ukjent verktøy", error: `Unknown tool: ${name}` };
 
     const parsed = spec.schema.safeParse(input);
     if (!parsed.success) {
       const error = `Invalid input: ${parsed.error.issues.map((i) => `${i.path.join(".") || "input"}: ${i.message}`).join("; ")}`;
-      return { ok: false, label: name, summary: "Ugyldig input, prøver igjen", error };
+      return { ok: false, label: name, summary: lang === "en" ? "Invalid input, retrying" : "Ugyldig input, prøver igjen", error };
     }
-    const label = spec.label(parsed.data as never);
+    const label = spec.label(parsed.data as never, lang);
     try {
-      const { result, summary } = spec.run(parsed.data as never);
+      const { result, summary } = spec.run(parsed.data as never, lang);
       return { ok: true, label, summary, result };
     } catch (err) {
-      return { ok: false, label, summary: "Feil ved kjøring av verktøy", error: err instanceof Error ? err.message : String(err) };
+      return { ok: false, label, summary: lang === "en" ? "The tool failed" : "Feil ved kjøring av verktøy", error: err instanceof Error ? err.message : String(err) };
     }
   }
 

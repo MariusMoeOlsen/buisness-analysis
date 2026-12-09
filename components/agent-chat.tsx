@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { AgentEvent, ChatTurn } from "@/lib/agent/run-agent";
+import { TEXT, type Lang } from "@/lib/i18n";
 import { Spinner, ToolCallCard, streamAgent, updateToolCards, type ToolCard } from "./agent-ui";
 
 type Turn =
@@ -18,17 +19,11 @@ type Turn =
       usage?: { input_tokens: number; output_tokens: number; tool_rounds: number };
     };
 
-const SUGGESTIONS = [
-  "Hvorfor falt salget i oktober?",
-  "Hvilken kampanje gir best avkastning?",
-  "Hvilke kunder bør vi følge opp denne uken?",
-  "Hva spør kundene oss mest om?",
-  "Hva var fortjenesten vår i oktober?",
-];
+const formatNumber = (n: number, lang: Lang) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, lang === "en" ? "," : " ");
 
-const formatNumber = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-
-export function AgentChat() {
+export function AgentChat({ lang }: { lang: Lang }) {
+  const t = TEXT[lang].chat;
+  const suggestions = Object.values(TEXT[lang].questions);
   const [turns, setTurns] = useState<Turn[]>([]);
   const [input, setInput] = useState("");
   const busy = turns.at(-1)?.role === "assistant" && (turns.at(-1) as { status: string }).status === "streaming";
@@ -100,7 +95,7 @@ export function AgentChat() {
       { role: "assistant", text: "", tools: [], status: "streaming" },
     ]);
 
-    await streamAgent("/api/agent", { messages: history }, apply);
+    await streamAgent("/api/agent", { messages: history, lang }, apply, lang);
   }
 
   return (
@@ -108,9 +103,9 @@ export function AgentChat() {
       <div className="flex-1 space-y-5 pb-4">
         {turns.length === 0 && (
           <div className="rounded-xl border border-dashed border-zinc-300 bg-white p-5">
-            <p className="text-sm font-medium text-zinc-700">Prøv et spørsmål:</p>
+            <p className="text-sm font-medium text-zinc-700">{t.tryOne}</p>
             <div className="mt-3 flex flex-wrap gap-2">
-              {SUGGESTIONS.map((s) => (
+              {suggestions.map((s) => (
                 <button
                   key={s}
                   onClick={() => ask(s)}
@@ -133,7 +128,7 @@ export function AgentChat() {
               {turn.tools.length > 0 && (
                 <div className="space-y-1.5">
                   {turn.tools.map((tool) => (
-                    <ToolCallCard key={tool.id} tool={tool} />
+                    <ToolCallCard key={tool.id} tool={tool} lang={lang} />
                   ))}
                 </div>
               )}
@@ -146,7 +141,7 @@ export function AgentChat() {
 
               {turn.status === "streaming" && !turn.text && (
                 <p className="flex items-center gap-2 text-sm text-zinc-500">
-                  <Spinner /> {turn.tools.length ? "Analyserer dataene…" : "Tenker…"}
+                  <Spinner /> {turn.tools.length ? t.analysing : t.thinking}
                 </p>
               )}
 
@@ -162,8 +157,7 @@ export function AgentChat() {
 
               {turn.usage && (
                 <p className="text-xs text-zinc-400">
-                  {turn.usage.tool_rounds} runde{turn.usage.tool_rounds === 1 ? "" : "r"} med oppslag ·{" "}
-                  {formatNumber(turn.usage.input_tokens)} tokens inn · {formatNumber(turn.usage.output_tokens)} ut
+                  {t.usage(turn.usage.tool_rounds, formatNumber(turn.usage.input_tokens, lang), formatNumber(turn.usage.output_tokens, lang))}
                 </p>
               )}
             </div>
@@ -189,7 +183,7 @@ export function AgentChat() {
             }
           }}
           rows={1}
-          placeholder="Spør om bedriften din…"
+          placeholder={t.placeholder}
           className="min-h-11 flex-1 resize-none rounded-xl border border-zinc-300 bg-white px-4 py-2.5 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
         />
         <button
@@ -197,7 +191,7 @@ export function AgentChat() {
           disabled={busy || !input.trim()}
           className="rounded-xl bg-emerald-600 px-4 text-sm font-medium text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-40"
         >
-          Send
+          {t.send}
         </button>
       </form>
     </div>

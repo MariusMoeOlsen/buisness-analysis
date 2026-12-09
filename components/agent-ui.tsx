@@ -4,6 +4,7 @@
 // NDJSON event stream the API routes send.
 
 import type { AgentEvent } from "@/lib/agent/run-agent";
+import { TEXT, type Lang } from "@/lib/i18n";
 
 export type ToolCard = {
   id: string;
@@ -13,16 +14,6 @@ export type ToolCard = {
   summary?: string;
   input?: unknown;
   output?: unknown;
-};
-
-// Shown while a tool call is still being prepared by Claude.
-const PENDING_LABELS: Record<string, string> = {
-  get_sales: "Henter salgstall",
-  get_campaigns: "Henter kampanjer",
-  get_leads: "Henter leads",
-  get_inquiries: "Henter kundehenvendelser",
-  lookup_company_info: "Henter firmainfo",
-  draft_reply: "Skriver svarutkast",
 };
 
 /** Returns the tool cards after a tool_call / tool_result event (other events change nothing). */
@@ -46,7 +37,8 @@ export function updateToolCards(tools: ToolCard[], event: AgentEvent): ToolCard[
  * Problems (rate limit, network, a cut-off stream) arrive as an "error" event,
  * so the caller only has to handle events.
  */
-export async function streamAgent(url: string, body: unknown, onEvent: (event: AgentEvent) => void) {
+export async function streamAgent(url: string, body: unknown, onEvent: (event: AgentEvent) => void, lang: Lang) {
+  const errors = TEXT[lang].errors;
   try {
     const response = await fetch(url, {
       method: "POST",
@@ -56,7 +48,7 @@ export async function streamAgent(url: string, body: unknown, onEvent: (event: A
     if (!response.ok || !response.body) {
       // The route explains refusals (e.g. the rate limit) in a JSON "error" field.
       const json = (await response.json().catch(() => null)) as { error?: string } | null;
-      onEvent({ type: "error", message: json?.error ?? "Kunne ikke nå agenten. Prøv igjen." });
+      onEvent({ type: "error", message: json?.error ?? errors.unreachable });
       return;
     }
 
@@ -77,14 +69,15 @@ export async function streamAgent(url: string, body: unknown, onEvent: (event: A
         onEvent(event);
       }
     }
-    if (!finished) onEvent({ type: "error", message: "Forbindelsen ble brutt før svaret var ferdig." });
+    if (!finished) onEvent({ type: "error", message: errors.cutOff });
   } catch {
-    onEvent({ type: "error", message: "Kunne ikke nå agenten. Prøv igjen." });
+    onEvent({ type: "error", message: errors.unreachable });
   }
 }
 
 /** One tool call. Click to see exactly what was sent to the tool and what came back. */
-export function ToolCallCard({ tool }: { tool: ToolCard }) {
+export function ToolCallCard({ tool, lang }: { tool: ToolCard; lang: Lang }) {
+  const t = TEXT[lang].tools;
   return (
     <details className="group rounded-lg border border-zinc-200 bg-zinc-50 text-sm">
       <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-2 text-zinc-700">
@@ -95,14 +88,14 @@ export function ToolCallCard({ tool }: { tool: ToolCard }) {
         ) : (
           <span className="text-amber-600">⚠</span>
         )}
-        <span className="shrink-0 font-medium">{tool.label ?? PENDING_LABELS[tool.name] ?? tool.name}</span>
+        <span className="shrink-0 font-medium">{tool.label ?? t.pending[tool.name] ?? tool.name}</span>
         {tool.summary && <span className="min-w-0 truncate text-zinc-500">· {tool.summary}</span>}
         <span className="ml-auto hidden font-mono text-xs text-zinc-400 group-open:hidden sm:inline">{tool.name}</span>
       </summary>
       {tool.status !== "running" && (
         <div className="space-y-2 border-t border-zinc-200 px-3 py-2">
-          <JsonBlock title="Input fra Claude" value={tool.input} />
-          <JsonBlock title="Resultat sendt tilbake" value={tool.output} />
+          <JsonBlock title={t.input} value={tool.input} />
+          <JsonBlock title={t.output} value={tool.output} />
         </div>
       )}
     </details>

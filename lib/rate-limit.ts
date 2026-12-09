@@ -5,6 +5,8 @@
 // The hard ceiling is the spending limit set in the Anthropic Console. The next
 // step up would be a shared store such as Upstash Redis.
 
+import { TEXT, type Lang } from "./i18n";
+
 const HOUR_MS = 60 * 60 * 1000;
 
 export const LIMITS = {
@@ -31,13 +33,14 @@ export type RateLimitResult = { ok: true } | { ok: false; message: string; retry
 export function checkRateLimit(
   visitor: string,
   now = Date.now(),
-  options: { skipVisitorLimit?: boolean } = {},
+  options: { skipVisitorLimit?: boolean; lang?: Lang } = {},
 ): RateLimitResult {
+  const errors = TEXT[options.lang ?? "no"].errors;
   if (now >= daily.resetAt) daily = { count: 0, resetAt: nextUtcMidnight(now) };
   if (daily.count >= LIMITS.perDay) {
     return {
       ok: false,
-      message: "Demoen har nådd dagens grense for spørsmål. Prøv igjen i morgen.",
+      message: errors.dailyLimit,
       retryAfterSeconds: Math.ceil((daily.resetAt - now) / 1000),
     };
   }
@@ -61,7 +64,7 @@ export function checkRateLimit(
     const minutes = Math.max(1, Math.ceil((counter.resetAt - now) / 60_000));
     return {
       ok: false,
-      message: `Du har stilt ${LIMITS.perVisitorPerHour} spørsmål den siste timen, som er grensen i denne demoen. Prøv igjen om ${minutes} min.`,
+      message: errors.visitorLimit(LIMITS.perVisitorPerHour, minutes),
       retryAfterSeconds: Math.ceil((counter.resetAt - now) / 1000),
     };
   }

@@ -9,8 +9,9 @@
 
 import { z } from "zod";
 import type { AgentConfig } from "./run-agent";
-import { SYSTEM_PROMPT } from "./system-prompt";
+import { ENGLISH_ANSWERS, SYSTEM_PROMPT } from "./system-prompt";
 import { createToolkit, type ToolSpec } from "./toolkit";
+import { MONTHS, money, signedPct, type Lang } from "../i18n";
 import { DATA_COVERAGE, NOW, OPEN_STATUSES, TODAY, loadData, getCustomerName, type Lead, type LeadStatus } from "../data";
 import { addDays, daysInclusive, hoursBetween, inRange, isoWeekKey, lastDayOfMonth, monthKey } from "../dates";
 
@@ -18,37 +19,31 @@ import { addDays, daysInclusive, hoursBetween, inRange, isoWeekKey, lastDayOfMon
 // Helpers
 // ---------------------------------------------------------------------------
 const MAX_ROWS = 25;
-const MONTH_NAMES = ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"];
 
 const round1 = (n: number) => Math.round(n * 10) / 10;
 const pct = (part: number, whole: number) => (whole === 0 ? null : round1((part / whole) * 100));
 const changePct = (now: number, before: number) => (before === 0 ? null : round1(((now - before) / before) * 100));
 
-/** 371000 -> "371 000 kr" (plain spaces, so it is easy to read and to test). */
-export function nok(n: number): string {
-  const digits = String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-  return `${n < 0 ? "-" : ""}${digits} kr`;
+function monthLabel(month: string, lang: Lang = "no"): string {
+  const [y, m] = month.split("-").map(Number);
+  return `${MONTHS[lang][m - 1]} ${y}`;
 }
 
-function monthLabel(month: string): string {
-  const [y, m] = month.split("-").map(Number);
-  return `${MONTH_NAMES[m - 1]} ${y}`;
-}
+/** Picks the Norwegian or English text for the short UI summaries. */
+const say = (lang: Lang, no: string, en: string) => (lang === "en" ? en : no);
 
 /** A readable period for the UI: "oktober 2026", "juni – november 2026" or "3.10.2026 – 17.10.2026". */
-function periodLabel(from: string, to: string): string {
+function periodLabel(from: string, to: string, lang: Lang): string {
   const wholeMonths = from.endsWith("-01") && to === lastDayOfMonth(monthKey(to));
-  if (wholeMonths && monthKey(from) === monthKey(to)) return monthLabel(monthKey(from));
+  if (wholeMonths && monthKey(from) === monthKey(to)) return monthLabel(monthKey(from), lang);
   if (wholeMonths && from.slice(0, 4) === to.slice(0, 4)) {
-    return `${monthLabel(monthKey(from)).split(" ")[0]} – ${monthLabel(monthKey(to))}`;
+    return `${monthLabel(monthKey(from), lang).split(" ")[0]} – ${monthLabel(monthKey(to), lang)}`;
   }
-  if (wholeMonths) return `${monthLabel(monthKey(from))} – ${monthLabel(monthKey(to))}`;
+  if (wholeMonths) return `${monthLabel(monthKey(from), lang)} – ${monthLabel(monthKey(to), lang)}`;
   const short = (d: string) => `${Number(d.slice(8))}.${Number(d.slice(5, 7))}.${d.slice(0, 4)}`;
   return `${short(from)} – ${short(to)}`;
 }
 
-/** -27.5 -> "-27,5 %" (Norwegian decimal comma, for the UI). */
-const pctText = (n: number | null) => (n === null ? "–" : `${n > 0 ? "+" : ""}${String(n).replace(".", ",")} %`);
 
 type Period = { from: string; to: string; note?: string };
 type ToolError = { error: string; message: string; data_coverage: typeof DATA_COVERAGE };
@@ -121,9 +116,9 @@ function salesTotals(from: string, to: string) {
   };
 }
 
-function getSales(input: z.infer<typeof GetSalesInput>) {
+function getSales(input: z.infer<typeof GetSalesInput>, lang: Lang) {
   const period = checkPeriod(input.from, input.to);
-  if (isError(period)) return { result: period, summary: "Ingen data for perioden" };
+  if (isError(period)) return { result: period, summary: say(lang, "Ingen data for perioden", "No data for the period") };
 
   const { sales, total_nok, heat_pumps_sold } = salesTotals(period.from, period.to);
   const groups = new Map<string, { revenue_nok: number; count: number }>();
@@ -167,7 +162,7 @@ function getSales(input: z.infer<typeof GetSalesInput>) {
     data_coverage: DATA_COVERAGE,
   };
 
-  let summary = `${nok(total_nok)}, ${heat_pumps_sold} varmepumper`;
+  let summary = `${money(total_nok, lang)}, ${heat_pumps_sold} ${say(lang, "varmepumper", "heat pumps")}`;
   if (input.compare_to_previous_period) {
     const prev = previousPeriod(period.from, period.to);
     const prevCheck = checkPeriod(prev.from, prev.to);
@@ -184,7 +179,7 @@ function getSales(input: z.infer<typeof GetSalesInput>) {
         change_pct: change,
         heat_pumps_change: heat_pumps_sold - before.heat_pumps_sold,
       };
-      summary += ` (${pctText(change)} mot forrige periode)`;
+      summary += ` (${signedPct(change, lang)} ${say(lang, "mot forrige periode", "vs. the period before")})`;
     }
   }
   return { result, summary };
@@ -200,7 +195,7 @@ const GetCampaignsInput = z
   })
   .strict();
 
-function getCampaigns(input: z.infer<typeof GetCampaignsInput>) {
+function getCampaigns(input: z.infer<typeof GetCampaignsInput>, lang: Lang) {
   const period = checkPeriod(input.from, input.to);
   if (isError(period)) return { result: period, summary: "Ingen data for perioden" };
 
@@ -253,8 +248,8 @@ function getCampaigns(input: z.infer<typeof GetCampaignsInput>) {
       data_coverage: DATA_COVERAGE,
     },
     summary:
-      `${rows.length} kampanje${rows.length === 1 ? "" : "r"} funnet` +
-      (gaps.length ? `, ${gaps.reduce((s, g) => s + g.days, 0)} dager uten kampanje` : ""),
+      say(lang, `${rows.length} kampanje${rows.length === 1 ? "" : "r"} funnet`, `${rows.length} campaign${rows.length === 1 ? "" : "s"} found`) +
+      (gaps.length ? say(lang, `, ${gaps.reduce((s, g) => s + g.days, 0)} dager uten kampanje`, `, ${gaps.reduce((s, g) => s + g.days, 0)} days without a campaign`) : ""),
   };
 }
 
@@ -283,7 +278,7 @@ function firstResponseHours(lead: Lead): number | null {
   return lead.first_contact_at ? round1(hoursBetween(lead.created_at, lead.first_contact_at)) : null;
 }
 
-function getLeads(input: z.infer<typeof GetLeadsInput>) {
+function getLeads(input: z.infer<typeof GetLeadsInput>, lang: Lang) {
   const period = checkPeriod(input.from ?? DATA_COVERAGE.from, input.to ?? DATA_COVERAGE.to);
   if (isError(period)) return { result: period, summary: "Ingen data for perioden" };
 
@@ -340,8 +335,8 @@ function getLeads(input: z.infer<typeof GetLeadsInput>) {
       data_coverage: DATA_COVERAGE,
     },
     summary: onlyOpen
-      ? `${selected.length} leads funnet`
-      : `${selected.length} leads, ${slow} fikk svar etter mer enn 48 t eller aldri`,
+      ? say(lang, `${selected.length} leads funnet`, `${selected.length} leads found`)
+      : say(lang, `${selected.length} leads, ${slow} fikk svar etter mer enn 48 t eller aldri`, `${selected.length} leads, ${slow} got a reply after more than 48 h or never`),
   };
 }
 
@@ -358,9 +353,9 @@ const GetInquiriesInput = z
   })
   .strict();
 
-function getInquiries(input: z.infer<typeof GetInquiriesInput>) {
+function getInquiries(input: z.infer<typeof GetInquiriesInput>, lang: Lang) {
   const period = checkPeriod(input.from, input.to);
-  if (isError(period)) return { result: period, summary: "Ingen data for perioden" };
+  if (isError(period)) return { result: period, summary: say(lang, "Ingen data for perioden", "No data for the period") };
 
   let selected = loadData().inquiries.filter((i) => inRange(i.received_at, period.from, period.to));
   if (input.topic) selected = selected.filter((i) => i.topic === input.topic);
@@ -392,8 +387,8 @@ function getInquiries(input: z.infer<typeof GetInquiriesInput>) {
       data_coverage: DATA_COVERAGE,
     },
     summary: byTopic.length
-      ? `${selected.length} henvendelser, flest om «${byTopic[0].topic}»`
-      : `${selected.length} henvendelser`,
+      ? say(lang, `${selected.length} henvendelser, flest om «${byTopic[0].topic}»`, `${selected.length} inquiries, most about «${byTopic[0].topic}»`)
+      : say(lang, `${selected.length} henvendelser`, `${selected.length} inquiries`),
   };
 }
 
@@ -406,31 +401,31 @@ const TOOLS: Record<string, ToolSpec> = {
       "Revenue for a period, split by month, ISO week or product. Returns totals, counts, heat pumps sold, and changes already computed. Set compare_to_previous_period to compare with the period just before.",
     schema: GetSalesInput,
     run: getSales,
-    label: (i: z.infer<typeof GetSalesInput>) => `Salg, ${periodLabel(i.from, i.to)}`,
+    label: (i: z.infer<typeof GetSalesInput>, lang: Lang) => `${say(lang, "Salg", "Sales")}, ${periodLabel(i.from, i.to, lang)}`,
   },
   get_campaigns: {
     description:
       "Marketing campaigns running in a period, with spend, leads, sales, revenue, conversion and cost per sale for each, plus the date ranges in the period when NO campaign was running.",
     schema: GetCampaignsInput,
     run: getCampaigns,
-    label: (i: z.infer<typeof GetCampaignsInput>) => `Kampanjer, ${periodLabel(i.from, i.to)}`,
+    label: (i: z.infer<typeof GetCampaignsInput>, lang: Lang) => `${say(lang, "Kampanjer", "Campaigns")}, ${periodLabel(i.from, i.to, lang)}`,
   },
   get_leads: {
     description:
       "Sales leads (potential customers) created in a period: counts by status and source, how fast they got a first response, and up to 25 leads with name and contact history. Use min_hours_since_last_contact to find open leads that need follow-up.",
     schema: GetLeadsInput,
     run: getLeads,
-    label: (i: z.infer<typeof GetLeadsInput>) =>
+    label: (i: z.infer<typeof GetLeadsInput>, lang: Lang) =>
       i.min_hours_since_last_contact !== undefined
-        ? `Åpne leads uten kontakt på ${i.min_hours_since_last_contact}+ timer`
-        : `Leads, ${periodLabel(i.from ?? DATA_COVERAGE.from, i.to ?? DATA_COVERAGE.to)}`,
+        ? say(lang, `Åpne leads uten kontakt på ${i.min_hours_since_last_contact}+ timer`, `Open leads with no contact for ${i.min_hours_since_last_contact}+ hours`)
+        : `Leads, ${periodLabel(i.from ?? DATA_COVERAGE.from, i.to ?? DATA_COVERAGE.to, lang)}`,
   },
   get_inquiries: {
     description:
       "Customer inquiries (email, contact form, chat) received in a period: count, topics ranked with share in %, how many are unhandled, and up to 10 recent example messages.",
     schema: GetInquiriesInput,
     run: getInquiries,
-    label: (i: z.infer<typeof GetInquiriesInput>) => `Kundehenvendelser, ${periodLabel(i.from, i.to)}`,
+    label: (i: z.infer<typeof GetInquiriesInput>, lang: Lang) => `${say(lang, "Kundehenvendelser", "Customer inquiries")}, ${periodLabel(i.from, i.to, lang)}`,
   },
 };
 
@@ -438,4 +433,4 @@ const TOOLS: Record<string, ToolSpec> = {
 export const { toolDefinitions, executeTool } = createToolkit(TOOLS);
 
 /** The analysis agent: its instructions and its read-only tools. */
-export const analysisAgent: AgentConfig = { system: SYSTEM_PROMPT, toolDefinitions, executeTool };
+export const analysisAgent: AgentConfig = { system: SYSTEM_PROMPT, english: ENGLISH_ANSWERS, toolDefinitions, executeTool };

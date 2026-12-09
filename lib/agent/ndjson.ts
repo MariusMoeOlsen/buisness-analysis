@@ -3,6 +3,7 @@
 // reads line by line as it arrives.
 
 import { checkRateLimit, visitorId } from "../rate-limit";
+import type { Lang } from "../i18n";
 import { hasValidUnlock } from "../unlock";
 import type { AgentEvent } from "./run-agent";
 
@@ -13,8 +14,8 @@ export const NDJSON_HEADERS = { "Content-Type": "application/x-ndjson; charset=u
  * Returns a 429 response when the limit is reached, otherwise null.
  * A valid interview-codeword cookie lifts the per-visitor limit (the daily cap stays).
  */
-export function rateLimitResponse(request: Request): Response | null {
-  const limit = checkRateLimit(visitorId(request), Date.now(), { skipVisitorLimit: hasValidUnlock(request) });
+export function rateLimitResponse(request: Request, lang: Lang): Response | null {
+  const limit = checkRateLimit(visitorId(request), Date.now(), { skipVisitorLimit: hasValidUnlock(request), lang });
   if (limit.ok) return null;
   return Response.json(
     { error: limit.message },
