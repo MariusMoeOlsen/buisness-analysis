@@ -30,7 +30,9 @@ Next.js 16 (App Router, TypeScript, Tailwind 4) · `@anthropic-ai/sdk` with a pl
 | `data/*.csv` | Generated demo data. Do not edit by hand |
 | `scripts/seed.ts`, `scripts/planted-facts.ts` | Generate the CSVs and check the planted facts |
 | `scripts/eval-agent.ts` | Test questions against the live agent |
-| `components/agent-chat.tsx` | Analysis chat UI |
+| `app/page.tsx` | Dashboard (front page): numbers from the same `executeTool` the agent uses, no AI calls |
+| `components/dashboard.tsx`, `components/revenue-chart.tsx` | Dashboard pieces; the chart is plain HTML bars (no chart library) |
+| `components/agent-chat.tsx` | Analysis chat UI (`/analyse?q=…` asks a question once on load) |
 | `components/inbox.tsx` | `/innboks`: inquiries + approval queue (state in localStorage) |
 | `components/agent-ui.tsx` | Shared: tool-call cards and the NDJSON stream reader |
 
