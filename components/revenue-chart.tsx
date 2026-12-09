@@ -4,18 +4,17 @@
 
 export type MonthBar = { label: string; value: number; note?: string };
 
-const formatNok = (n: number) => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ")} kr`;
 const formatK = (n: number) => `${Math.round(n / 1000)}k`;
 
-export function RevenueChart({ bars }: { bars: MonthBar[] }) {
+export function RevenueChart({ bars, label, format }: { bars: MonthBar[]; label: string; format: (n: number) => string }) {
   const max = Math.max(...bars.map((b) => b.value));
-  const summary = bars.map((b) => `${b.label}: ${formatNok(b.value)}`).join(", ");
+  const summary = bars.map((b) => `${b.label}: ${format(b.value)}`).join(", ");
 
   return (
-    <div role="img" aria-label={`Omsetning per måned. ${summary}`}>
+    <div role="img" aria-label={`${label}. ${summary}`}>
       <div className="flex h-48 items-end gap-2 border-b border-zinc-300 sm:gap-4">
         {bars.map((bar) => (
-          <div key={bar.label} className="flex h-full flex-1 flex-col justify-end" title={`${bar.label}: ${formatNok(bar.value)}`}>
+          <div key={bar.label} className="flex h-full flex-1 flex-col justify-end" title={`${bar.label}: ${format(bar.value)}`}>
             <span className="mb-1 text-center text-xs font-medium tabular-nums text-zinc-700">{formatK(bar.value)}</span>
             <div
               className={`rounded-t ${bar.note ? "bg-emerald-300" : "bg-emerald-600"} transition-opacity hover:opacity-80`}

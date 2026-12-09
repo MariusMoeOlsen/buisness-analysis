@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   // The agent reads the CSV files at runtime; make sure they are deployed with it.
   outputFileTracingIncludes: {
     "/api/agent": ["./data/**/*.csv"],
+    "/api/brief": ["./data/**/*.csv"],
   },
   partialPrefetching: true,
   turbopack: {

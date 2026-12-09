@@ -10,6 +10,7 @@
 import { useEffect, useState } from "react";
 import type { Draft } from "@/lib/agent/inquiry-agent";
 import type { AgentEvent } from "@/lib/agent/run-agent";
+import { TEXT, type Lang } from "@/lib/i18n";
 import { Spinner, ToolCallCard, streamAgent, updateToolCards, type ToolCard } from "./agent-ui";
 
 export type InboxInquiry = {
@@ -20,6 +21,8 @@ export type InboxInquiry = {
   received_at: string;
 };
 
+// The statuses are stored in Norwegian (also in localStorage); TEXT[lang].inbox.status
+// gives the label to show.
 type Status = "ny" | "lager utkast" | "venter på godkjenning" | "sendt (simulert)" | "avvist" | "feil";
 
 type ItemState = { status: Status; tools: ToolCard[]; draft?: Draft; reply?: string; error?: string };
@@ -28,8 +31,6 @@ type Saved = { custom: InboxInquiry[]; states: Record<string, ItemState> };
 
 const STORAGE_KEY = "vekstpilot-innboks-v1";
 const EMPTY: ItemState = { status: "ny", tools: [] };
-
-const CHANNEL_LABELS = { epost: "E-post", skjema: "Kontaktskjema", chat: "Chat" };
 
 const PRIORITY_STYLES: Record<Draft["priority"], string> = {
   høy: "bg-red-100 text-red-800",
@@ -46,13 +47,14 @@ const STATUS_STYLES: Record<Status, string> = {
   feil: "bg-red-100 text-red-800",
 };
 
-const formatTime = (iso: string) => {
+const formatTime = (iso: string, lang: Lang) => {
   const [date, time] = iso.split("T");
   const [, month, day] = date.split("-");
-  return `${Number(day)}.${Number(month)}. kl. ${time.slice(0, 5)}`;
+  return TEXT[lang].inbox.time(Number(day), Number(month), time.slice(0, 5));
 };
 
-export function Inbox({ inquiries }: { inquiries: InboxInquiry[] }) {
+export function Inbox({ lang, inquiries }: { lang: Lang; inquiries: InboxInquiry[] }) {
+  const t = TEXT[lang].inbox;
   const [saved, setSaved] = useState<Saved>({ custom: [], states: {} });
   const [loaded, setLoaded] = useState(false);
 
@@ -96,7 +98,7 @@ export function Inbox({ inquiries }: { inquiries: InboxInquiry[] }) {
       }
       if (event.type === "error") return { ...next, status: "feil", error: event.message };
       if (event.type === "done" && !next.draft) {
-        return { ...next, status: "feil", error: "Agenten avsluttet uten å lage et utkast. Prøv igjen." };
+        return { ...next, status: "feil", error: t.noDraft };
       }
       return next;
     });
@@ -106,7 +108,7 @@ export function Inbox({ inquiries }: { inquiries: InboxInquiry[] }) {
     if (busy) return;
     update(inquiry.id, () => ({ status: "lager utkast", tools: [] }));
     const { customer_name, channel, message } = inquiry;
-    await streamAgent("/api/inquiry", { customer_name, channel, message }, (event) => apply(inquiry.id, event));
+    await streamAgent("/api/inquiry", { customer_name, channel, message, lang }, (event) => apply(inquiry.id, event), lang);
   }
 
   function addCustom(inquiry: InboxInquiry) {
@@ -122,19 +124,20 @@ export function Inbox({ inquiries }: { inquiries: InboxInquiry[] }) {
     <div className="mt-5 space-y-4">
       <div className="flex flex-wrap items-center gap-3 text-sm">
         <span className="rounded-full bg-amber-100 px-3 py-1 font-medium text-amber-800">
-          {waiting} venter på godkjenning
+          {t.waiting(waiting)}
         </span>
-        <span className="text-zinc-500">{all.length} henvendelser</span>
+        <span className="text-zinc-500">{t.count(all.length)}</span>
         <button onClick={reset} disabled={busy} className="ml-auto text-zinc-500 underline hover:text-zinc-800 disabled:opacity-40">
-          Nullstill
+          {t.reset}
         </button>
       </div>
 
-      <CustomInquiryForm disabled={busy} onSubmit={addCustom} />
+      <CustomInquiryForm lang={lang} disabled={busy} onSubmit={addCustom} />
 
       {all.map((inquiry) => (
         <InquiryCard
           key={inquiry.id}
+          lang={lang}
           inquiry={inquiry}
           state={stateOf(inquiry.id)}
           busy={busy}
@@ -149,6 +152,7 @@ export function Inbox({ inquiries }: { inquiries: InboxInquiry[] }) {
 }
 
 function InquiryCard(props: {
+  lang: Lang;
   inquiry: InboxInquiry;
   state: ItemState;
   busy: boolean;
@@ -157,7 +161,8 @@ function InquiryCard(props: {
   onApprove: () => void;
   onReject: () => void;
 }) {
-  const { inquiry, state, busy } = props;
+  const { lang, inquiry, state, busy } = props;
+  const t = TEXT[lang].inbox;
   const { draft } = state;
   const canDraft = state.status === "ny" || state.status === "feil" || state.status === "avvist";
 
@@ -166,10 +171,10 @@ function InquiryCard(props: {
       <header className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
         <span className="font-semibold">{inquiry.customer_name}</span>
         <span className="text-zinc-500">
-          {CHANNEL_LABELS[inquiry.channel]} · {formatTime(inquiry.received_at)}
+          {t.channels[inquiry.channel]} · {formatTime(inquiry.received_at, lang)}
         </span>
         <span className={`ml-auto rounded-full px-2.5 py-0.5 text-xs font-medium ${STATUS_STYLES[state.status]}`}>
-          {state.status === "lager utkast" ? "Lager utkast…" : state.status.charAt(0).toUpperCase() + state.status.slice(1)}
+          {t.status[state.status]}
         </span>
       </header>
       <p className="mt-2 whitespace-pre-wrap text-zinc-800">{inquiry.message}</p>
@@ -177,14 +182,14 @@ function InquiryCard(props: {
       {state.tools.length > 0 && (
         <div className="mt-3 space-y-1.5">
           {state.tools.map((tool) => (
-            <ToolCallCard key={tool.id} tool={tool} />
+            <ToolCallCard key={tool.id} tool={tool} lang={lang} />
           ))}
         </div>
       )}
 
       {state.status === "lager utkast" && state.tools.length === 0 && (
         <p className="mt-3 flex items-center gap-2 text-sm text-zinc-500">
-          <Spinner /> Leser henvendelsen…
+          <Spinner /> {t.reading}
         </p>
       )}
 
@@ -195,20 +200,20 @@ function InquiryCard(props: {
       {draft && state.status !== "lager utkast" && (
         <div className="mt-3 rounded-lg border border-zinc-200 bg-zinc-50 p-3">
           <div className="flex flex-wrap items-center gap-2 text-xs font-medium">
-            <span className="rounded-full bg-white px-2 py-0.5 text-zinc-700 ring-1 ring-zinc-200">{draft.category}</span>
-            <span className={`rounded-full px-2 py-0.5 ${PRIORITY_STYLES[draft.priority]}`}>{draft.priority} prioritet</span>
+            <span className="rounded-full bg-white px-2 py-0.5 text-zinc-700 ring-1 ring-zinc-200">{t.categories[draft.category]}</span>
+            <span className={`rounded-full px-2 py-0.5 ${PRIORITY_STYLES[draft.priority]}`}>{t.priority(draft.priority)}</span>
             {draft.escalate && (
-              <span className="rounded-full bg-red-600 px-2 py-0.5 text-white">⚠ Bør håndteres av et menneske</span>
+              <span className="rounded-full bg-red-600 px-2 py-0.5 text-white">{t.escalate}</span>
             )}
           </div>
           <p className="mt-2 text-sm text-zinc-600">
-            <span className="font-medium text-zinc-700">Agentens vurdering:</span> {draft.reason}
+            <span className="font-medium text-zinc-700">{t.assessment}</span> {draft.reason}
           </p>
 
           {state.status === "venter på godkjenning" ? (
             <>
               <label className="mt-3 block text-xs font-medium uppercase tracking-wide text-zinc-500" htmlFor={`reply-${inquiry.id}`}>
-                Svarutkast (kan redigeres)
+                {t.draftLabel}
               </label>
               <textarea
                 id={`reply-${inquiry.id}`}
@@ -223,13 +228,13 @@ function InquiryCard(props: {
                   disabled={!state.reply?.trim()}
                   className="rounded-lg bg-emerald-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-40"
                 >
-                  Godkjenn og send (simulert)
+                  {t.approve}
                 </button>
                 <button
                   onClick={props.onReject}
                   className="rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-sm font-medium text-zinc-700 hover:bg-zinc-100"
                 >
-                  Avvis
+                  {t.reject}
                 </button>
               </div>
             </>
@@ -247,14 +252,16 @@ function InquiryCard(props: {
           disabled={busy}
           className="mt-3 rounded-lg bg-zinc-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-zinc-700 disabled:opacity-40"
         >
-          {state.status === "ny" ? "Lag svarutkast" : "Lag nytt utkast"}
+          {state.status === "ny" ? t.makeDraft : t.remakeDraft}
         </button>
       )}
     </article>
   );
 }
 
-function CustomInquiryForm({ disabled, onSubmit }: { disabled: boolean; onSubmit: (inquiry: InboxInquiry) => void }) {
+function CustomInquiryForm(props: { lang: Lang; disabled: boolean; onSubmit: (inquiry: InboxInquiry) => void }) {
+  const { disabled, onSubmit } = props;
+  const t = TEXT[props.lang].inbox;
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
 
@@ -277,20 +284,20 @@ function CustomInquiryForm({ disabled, onSubmit }: { disabled: boolean; onSubmit
   return (
     <details className="rounded-xl border border-dashed border-zinc-300 bg-white">
       <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-zinc-700">
-        ✍ Skriv en egen henvendelse og se hva agenten gjør
+        {t.formSummary}
       </summary>
       <form onSubmit={submit} className="space-y-2 px-4 pb-4">
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="Kundens navn, f.eks. Kari Nordmann"
+          placeholder={t.namePlaceholder}
           maxLength={100}
           className="w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
         />
         <textarea
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="F.eks. en klage, et spørsmål om pris, eller et forsøk på å lure agenten til å love rabatt"
+          placeholder={t.messagePlaceholder}
           maxLength={2000}
           rows={3}
           className="w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
@@ -300,7 +307,7 @@ function CustomInquiryForm({ disabled, onSubmit }: { disabled: boolean; onSubmit
           disabled={disabled || !name.trim() || !message.trim()}
           className="rounded-lg bg-emerald-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-40"
         >
-          Legg i innboksen og lag utkast
+          {t.submit}
         </button>
       </form>
     </details>

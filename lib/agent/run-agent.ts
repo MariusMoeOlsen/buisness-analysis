@@ -16,6 +16,7 @@ import type {
   BetaToolResultBlockParam,
   BetaToolUseBlock,
 } from "@anthropic-ai/sdk/resources/beta/messages/messages";
+import { TEXT, type Lang } from "../i18n";
 import type { Toolkit } from "./toolkit";
 
 export const MODEL = "claude-opus-5-5";
@@ -27,6 +28,8 @@ export type ChatTurn = { role: "user" | "assistant"; content: string };
 /** What makes one agent different from another: its instructions and its tools. */
 export type AgentConfig = Toolkit & {
   system: string;
+  /** Optional: extra instructions added to `system` when the visitor reads the English site. */
+  english?: string;
   /** Optional: stop as soon as this tool succeeds, because its result IS the answer. */
   finishTool?: string;
 };
@@ -52,8 +55,12 @@ export type AgentEvent =
 export async function* runAgent(
   history: ChatTurn[],
   agent: AgentConfig,
-  options: { signal?: AbortSignal; client?: Anthropic } = {},
+  options: { signal?: AbortSignal; client?: Anthropic; lang?: Lang } = {},
 ): AsyncGenerator<AgentEvent> {
+  const lang = options.lang ?? "no";
+  const errors = TEXT[lang].errors;
+  // Norwegian uses the prompt as it is; English adds a short language note at the end.
+  const system = lang === "en" && agent.english ? `${agent.system}\n\n${agent.english}` : agent.system;
   const usage = { input_tokens: 0, output_tokens: 0, tool_rounds: 0 };
 
   try {
@@ -69,7 +76,7 @@ export async function* runAgent(
         {
           model: MODEL,
           max_tokens: 16_000,
-          system: agent.system,
+          system,
           tools: agent.toolDefinitions,
           // On the final round the tools stay defined (the history refers to
           // them) but Claude is not allowed to call them any more.
@@ -116,11 +123,11 @@ export async function* runAgent(
       usage.output_tokens += message.usage.output_tokens;
 
       if (message.stop_reason === "refusal") {
-        yield { type: "error", message: "Claude kunne ikke svare på dette spørsmålet." };
+        yield { type: "error", message: errors.refusal };
         return;
       }
       if (message.stop_reason === "max_tokens") {
-        yield { type: "error", message: "Svaret ble for langt og ble avbrutt. Prøv et mer avgrenset spørsmål." };
+        yield { type: "error", message: errors.tooLong };
         return;
       }
 
@@ -137,7 +144,7 @@ export async function* runAgent(
       const results: BetaContentBlockParam[] = [];
       let finished = false;
       for (const call of toolCalls) {
-        const outcome = agent.executeTool(call.name, call.input);
+        const outcome = agent.executeTool(call.name, call.input, lang);
         yield {
           type: "tool_result",
           id: call.id,
@@ -174,20 +181,19 @@ export async function* runAgent(
     }
   } catch (err) {
     if (err instanceof Anthropic.APIUserAbortError || options.signal?.aborted) {
-      yield { type: "error", message: "Forespørselen ble avbrutt (tidsgrense eller lukket side)." };
+      yield { type: "error", message: errors.aborted };
       return;
     }
     console.error("[agent]", err);
-    yield { type: "error", message: errorMessage(err) };
+    yield { type: "error", message: errorMessage(err, lang) };
   }
 }
 
-function errorMessage(err: unknown): string {
-  if (err instanceof Anthropic.AuthenticationError) {
-    return "API-nøkkelen er ugyldig. Sjekk ANTHROPIC_API_KEY.";
-  }
-  if (err instanceof Anthropic.RateLimitError) return "For mange forespørsler akkurat nå. Prøv igjen om litt.";
-  if (err instanceof Anthropic.APIError) return `Claude API svarte med en feil (${err.status ?? "ukjent"}). Prøv igjen.`;
-  if (err instanceof Anthropic.AnthropicError) return "API-nøkkelen mangler. Legg ANTHROPIC_API_KEY i .env.local.";
-  return "Noe gikk galt. Prøv igjen.";
+function errorMessage(err: unknown, lang: Lang): string {
+  const errors = TEXT[lang].errors;
+  if (err instanceof Anthropic.AuthenticationError) return errors.badKey;
+  if (err instanceof Anthropic.RateLimitError) return errors.busy;
+  if (err instanceof Anthropic.APIError) return errors.apiError(String(err.status ?? "?"));
+  if (err instanceof Anthropic.AnthropicError) return errors.noKey;
+  return errors.generic;
 }
