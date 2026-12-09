@@ -6,6 +6,7 @@
 
 import Link from "next/link";
 import { AskCard, CampaignTable, KpiCard, Panel, askHref } from "@/components/dashboard";
+import { GrowthBrief } from "@/components/growth-brief";
 import { RevenueChart } from "@/components/revenue-chart";
 import { executeTool, nok } from "@/lib/agent/tools";
 import { DATA_COVERAGE } from "@/lib/data";
@@ -63,7 +64,11 @@ export default function Home() {
         som AI-agentene bruker.
       </p>
 
-      <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="mt-5">
+        <GrowthBrief leadsHref={askHref(LEADS_QUESTION)} />
+      </div>
+
+      <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <KpiCard
           title="Omsetning november"
           value={nok(november.total_nok)}
