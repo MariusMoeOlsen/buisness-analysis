@@ -122,7 +122,12 @@ export function AgentChat() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: history }),
       });
-      if (!response.ok || !response.body) throw new Error(`HTTP ${response.status}`);
+      if (!response.ok || !response.body) {
+        // The route explains refusals (e.g. the rate limit) in a JSON "error" field.
+        const body = (await response.json().catch(() => null)) as { error?: string } | null;
+        apply({ type: "error", message: body?.error ?? "Kunne ikke nå agenten. Prøv igjen." });
+        return;
+      }
 
       // Read the NDJSON stream: one JSON event per line.
       const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
