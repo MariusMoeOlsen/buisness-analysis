@@ -9,9 +9,7 @@ customer inquiries that **a person approves before anything is sent**.
 > **All data is fictional.** "Romsdal Varme AS", a heat pump company in Molde, is made up, and so
 > are its customers and numbers. The demo is public, so it has a question limit and a spending cap.
 
-I built VekstPilot AI as part of my application for the Technology Consultant role at TIBE Molde.
-I wanted real, hands-on experience building with Claude and Claude Code, not just a finished app:
-planning with AI, reviewing its work, and setting up the guardrails a real business would need.
+I built VekstPilot AI as part of my application for the Technology Advisor role at TIBE Molde. I wanted to show how I can use AI agents to build a technical solution for the kind of challenges a small business faces, using the fictional company Romsdal Varme AS: customer inquiries that go unanswered, and not knowing which marketing actually pays off.
 
 | Dashboard | Analysis agent | Inquiries + approval |
 |---|---|---|
