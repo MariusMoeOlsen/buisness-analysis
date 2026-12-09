@@ -20,6 +20,7 @@ Next.js 16 (App Router, TypeScript, Tailwind 4) · `@anthropic-ai/sdk` with a pl
 | `lib/agent/system-prompt.ts` | The agent's instructions (Norwegian) |
 | `app/api/agent/route.ts` | POST route: validates, rate-limits, streams agent events as NDJSON |
 | `lib/rate-limit.ts` | In-memory, best-effort rate limit for the public demo |
+| `lib/unlock.ts` | Interview codeword (`UNLOCK_CODE` env var) that lifts the per-visitor limit for 1 h via a signed HttpOnly cookie. Never hardcode the codeword |
 | `lib/data.ts` | The ONLY module that reads the CSV files (swap for a database here) |
 | `data/*.csv` | Generated demo data. Do not edit by hand |
 | `scripts/seed.ts`, `scripts/planted-facts.ts` | Generate the CSVs and check the planted facts |

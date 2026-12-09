@@ -11,7 +11,7 @@
       "name": "dev-rate-limited",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
-      "env": { "RATE_LIMIT_PER_HOUR": "0" },
+      "env": { "RATE_LIMIT_PER_HOUR": "0", "UNLOCK_CODE": "lokaltest" },
       "port": 3000
     }
   ]
