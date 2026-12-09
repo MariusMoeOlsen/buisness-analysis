@@ -443,7 +443,10 @@ for (const month of MONTHS) {
 // ---------------------------------------------------------------------------
 mkdirSync(DATA_DIR, { recursive: true });
 function writeCsv(file: string, rows: object[]) {
-  const csv = Papa.unparse(rows.map((r) => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, v ?? ""]))));
+  const csv = Papa.unparse(
+    rows.map((r) => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, v ?? ""]))),
+    { newline: "\n" }, // same line endings on every OS, so regenerating gives no git diff
+  );
   writeFileSync(path.join(DATA_DIR, file), csv + "\n", "utf8");
   console.log(`  ${file.padEnd(16)} ${rows.length} rows`);
 }

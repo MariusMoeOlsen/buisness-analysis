@@ -4,6 +4,7 @@
 
 import { z } from "zod";
 import { runAgent } from "@/lib/agent/run-agent";
+import { checkRateLimit, visitorId } from "@/lib/rate-limit";
 
 export const maxDuration = 60;
 
@@ -19,6 +20,15 @@ export async function POST(request: Request) {
   const body = Body.safeParse(await request.json().catch(() => null));
   if (!body.success) {
     return Response.json({ error: "Ugyldig forespørsel" }, { status: 400 });
+  }
+
+  // The demo is public and every question costs money: limit it per visitor and per day.
+  const limit = checkRateLimit(visitorId(request));
+  if (!limit.ok) {
+    return Response.json(
+      { error: limit.message },
+      { status: 429, headers: { "Retry-After": String(limit.retryAfterSeconds) } },
+    );
   }
 
   // Stop the agent if the browser disconnects or it runs for too long.
